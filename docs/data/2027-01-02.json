@@ -1,10 +1,10 @@
 {
   "date": "2027-01-02",
   "timezone": "Asia/Tokyo",
-  "generated_at": "2027-01-02T02:33:16+09:00",
+  "generated_at": "2027-01-02T02:37:07+09:00",
   "headline": "2027-01-02 のAI・IT・セキュリティ動向（全25件）",
   "highlights": [
-    "【AI】AIエージェントのためのソフトウェア開発スキル集「agent-skills」を公開しました（Zenn AI）",
+    "【AI】iPhoneで文字を打ちたくなくて、日本語キーボードを自作した（Zenn AI）",
     "【AI】図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック（ITmedia AI+）",
     "【AI】Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data（Hugging Face Blog）"
   ],
@@ -17,15 +17,15 @@
       "lead": "AIカテゴリの最新9件を収集しました。",
       "articles": [
         {
-          "id": "1243b164cc8d80ed",
+          "id": "7356d87706dccfc9",
           "category": "ai",
           "source": "Zenn AI",
           "lang": "ja",
-          "url": "https://zenn.dev/naoyoshinori/articles/b51b4a9e805209",
-          "published_at": "2027-01-01T11:34:44Z",
-          "original_title": "AIエージェントのためのソフトウェア開発スキル集「agent-skills」を公開しました",
-          "title_ja": "AIエージェントのためのソフトウェア開発スキル集「agent-skills」を公開しました",
-          "summary_ja": "AIコーディングエージェントに実装やリファクタリングを任せると、ドメインの責務を考慮しないファイル分割や、テストを通すためだけの場当たり的な修正が発生することがあります。こうした問題に対して、モデルや開発ツールごとの細かなプロンプト調整ではなく、ソフトウェア開発における判断基準そのものを再利用できる形にしたいと考え、スキル集 naoyoshinori/agent-skills を公開しました。 収録しているのは、特定のプログラミング言語やフレームワーク、AIモデルに依存しない3つの SKILL.md です。 本稿では、Agent Skillsの仕組みを簡単に振り返ったうえで、公開した3つ...",
+          "url": "https://zenn.dev/libart/articles/6053c5908edb69",
+          "published_at": "2027-01-01T12:42:58Z",
+          "original_title": "iPhoneで文字を打ちたくなくて、日本語キーボードを自作した",
+          "title_ja": "iPhoneで文字を打ちたくなくて、日本語キーボードを自作した",
+          "summary_ja": "iPhoneで文字を打ちたくない。 そう思っていたはずなのに、気づけば日本語キーボードを自作していました。最近直しているのは、空白キーの非同期処理です。 MacではメールもメモもAIへの指示も、声で書くことが増えました。iPhoneでも同じように使いたかったんですが、いくつか音声入力アプリを試してみると、録音のために別の画面を開いて戻る操作が気になりました。 欲しかったのは、今書いている画面で話して、その場所に文章が入り、間違えた一文字だけ手で直せるもの。それを端末内のAIで動かしたい。 そこで、Mac向けに作っていたローカルAI音声入力アプリ「Orqnote」のiOS版を作り始めました...",
           "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
           "importance": "normal",
           "tags": [
@@ -85,15 +85,15 @@
           ]
         },
         {
-          "id": "5c03c3c6364cfc06",
+          "id": "f59598c46ec5d1f1",
           "category": "ai",
           "source": "Zenn AI",
           "lang": "ja",
-          "url": "https://zenn.dev/bartomo/articles/langlands-openai-math-55",
-          "published_at": "2027-01-01T11:30:02Z",
-          "original_title": "年末に辞書が検証され、元日に予想が降ってきた — ラングランズとOpenAI math 55本",
-          "title_ja": "年末に辞書が検証され、元日に予想が降ってきた — ラングランズとOpenAI math 55本",
-          "summary_ja": "証明の生産速度が、検証の速度を追い越した。2027年に律速になるのは、定理の発見ではなく、定義の監査である。 2026年の年末から2027年の元日にかけて、数学で二つの大きな出来事が続いた。一つは、ラングランズ・プログラムの中心部をLeanで証明したとする1,816万行の形式化と、MITによる独立検証。もう一つは、OpenAIが大晦日に公開した55本の原稿で、大リーマン予想やGLnのラングランズ相互律、ナビエ–ストークス方程式の爆発までを主張するものだ。 どちらも、まだ「証明された」とは言えない。定義が名前どおりの数学を表しているかの監査、査読、Clay数学研究所の認定は、いずれもこれか...",
+          "url": "https://zenn.dev/nexdoor_works/articles/hetero-ai-verification-cycle-06",
+          "published_at": "2027-01-01T12:39:28Z",
+          "original_title": "5社AI協働の実機デモ動画公開と、Python+SQLite 9/9→v2.2（23/23）実測ガバナンス——異種AI協働の実験報告（6）",
+          "title_ja": "5社AI協働の実機デモ動画公開と、Python+SQLite 9/9→v2.2（23/23）実測ガバナンス——異種AI協働の実験報告（6）",
+          "summary_ja": "NEXDOOR Works の荒井龍起です。 本稿は連載「異種AI協働の実験記録」の第6回です。 前回（第5回）はこちら：「世界初」より欲しかったのは、AI同士が死角を埋め合う協業だった──異種AI協働の実験報告（5） 姉妹記事（note・研究日誌＆制作裏話編）：NEXDOOR Works / 荒井龍起 note これまで第1回〜第5回では、異なる企業のAIを1つの共有空間（MAGI）で協働させ、人間の手動中継ゼロで相互検品まで回す仕組みをテキストと図で報告してきました。 2026年12月31日〜2027年1月1日にかけて、ついにその実機動作を 2本の動画 として公開しました。 日本語・...",
           "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
           "importance": "normal",
           "tags": [
@@ -136,15 +136,15 @@
           ]
         },
         {
-          "id": "5eb4ce41a2ebf86e",
+          "id": "5cd11567177c1b43",
           "category": "ai",
           "source": "Zenn AI",
           "lang": "ja",
-          "url": "https://zenn.dev/bambampurin/articles/2026-10-06-market-daily",
-          "published_at": "2027-01-01T11:20:25Z",
-          "original_title": "今日の市場ブリーフィング",
-          "title_ja": "今日の市場ブリーフィング",
-          "summary_ja": "日経平均株価69,946.86達意を牽引した日米主要株式指標の最新データ 米10年債利回り低下とVIX15.01への沈静化が示す市場のリスク許容度 主力株の買戻しとソフトバンクG下落に見る個別銘柄の資金フロー 日経平均株価が前日比+2.40%（+大幅高）となり、69,946.86で取引を終了しました。米国市場でもS&P500およびNASDAQ総合指数が揃って伸長しており、主要各国の株式市場において世界的なリスクオンの動きがデータ上明確に確認できます。 このデータが重要な理由は、株式指数の上昇と不確実性指数の低下が同時に発生している点にあります。市場のボラティリティを示すVIX指数は15....",
+          "url": "https://zenn.dev/bean_circle_eng/articles/76c4b32131c6cd",
+          "published_at": "2027-01-01T12:38:49Z",
+          "original_title": "既存大規模コード（SVN/C++）でAIに「壊さない修正パッチ」を作らせるSKILL設計と品質ゲート",
+          "title_ja": "既存大規模コード（SVN/C++）でAIに「壊さない修正パッチ」を作らせるSKILL設計と品質ゲート",
+          "summary_ja": "Claude Code や GitHub Copilot のカスタム SKILL（エージェントへの手順書・ルール定義）を活用する記事は増えています。しかし、その大半は 「新規開発（グリーンフィールド）× TypeScript/Python × GitHub」 を前提としたものです。 一方で、多くの製品開発やエンタープライズ保守の現場は、まったく異なる制約の中にあります。 バージョン管理は SVN、課題管理は Redmine / Jira、パッチ添付ベースでレビューが回る 言語は C / C++（Visual Studio） などの既存大規模コードベースで、フルビルドに数十分かかる ファイ...",
           "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
           "importance": "normal",
           "tags": [
@@ -462,11 +462,11 @@
   },
   "diagnostics": {
     "feed_warnings": [
-      "Hacker News: fetch failed (HTTPError)"
+      "Hacker News: fetch failed (TimeoutError)"
     ],
     "ai_enabled": true,
     "notes": [
-      "Hacker News: fetch failed (HTTPError)",
+      "Hacker News: fetch failed (TimeoutError)",
       "[AI] GEMINI_API_KEY 未設定のため原文抜粋で表示しています。",
       "[IT・開発] GEMINI_API_KEY 未設定のため原文抜粋で表示しています。",
       "[セキュリティ] GEMINI_API_KEY 未設定のため原文抜粋で表示しています。"

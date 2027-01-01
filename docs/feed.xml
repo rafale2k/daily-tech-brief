@@ -4,12 +4,12 @@
     <title>Daily Tech Brief（AI / IT / セキュリティ日刊）</title>
     <description>2027-01-02 のAI・IT・セキュリティ動向（全25件）</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:33:21 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:37:34 +0000</lastBuildDate>
     <item>
-      <title>[AI] AIエージェントのためのソフトウェア開発スキル集「agent-skills」を公開しました</title>
-      <link>https://zenn.dev/naoyoshinori/articles/b51b4a9e805209</link>
-      <guid>1243b164cc8d80ed</guid>
-      <description>AIコーディングエージェントに実装やリファクタリングを任せると、ドメインの責務を考慮しないファイル分割や、テストを通すためだけの場当たり的な修正が発生することがあります。こうした問題に対して、モデルや開発ツールごとの細かなプロンプト調整ではなく、ソフトウェア開発における判断基準そのものを再利用できる形にしたいと考え、スキル集 naoyoshinori/agent-skills を公開しました。 収録しているのは、特定のプログラミング言語やフレームワーク、AIモデルに依存しない3つの SKILL.md です。 本稿では、Agent Skillsの仕組みを簡単に振り返ったうえで、公開した3つ...
+      <title>[AI] iPhoneで文字を打ちたくなくて、日本語キーボードを自作した</title>
+      <link>https://zenn.dev/libart/articles/6053c5908edb69</link>
+      <guid>7356d87706dccfc9</guid>
+      <description>iPhoneで文字を打ちたくない。 そう思っていたはずなのに、気づけば日本語キーボードを自作していました。最近直しているのは、空白キーの非同期処理です。 MacではメールもメモもAIへの指示も、声で書くことが増えました。iPhoneでも同じように使いたかったんですが、いくつか音声入力アプリを試してみると、録音のために別の画面を開いて戻る操作が気になりました。 欲しかったのは、今書いている画面で話して、その場所に文章が入り、間違えた一文字だけ手で直せるもの。それを端末内のAIで動かしたい。 そこで、Mac向けに作っていたローカルAI音声入力アプリ「Orqnote」のiOS版を作り始めました...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -34,10 +34,10 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[AI] 年末に辞書が検証され、元日に予想が降ってきた — ラングランズとOpenAI math 55本</title>
-      <link>https://zenn.dev/bartomo/articles/langlands-openai-math-55</link>
-      <guid>5c03c3c6364cfc06</guid>
-      <description>証明の生産速度が、検証の速度を追い越した。2027年に律速になるのは、定理の発見ではなく、定義の監査である。 2026年の年末から2027年の元日にかけて、数学で二つの大きな出来事が続いた。一つは、ラングランズ・プログラムの中心部をLeanで証明したとする1,816万行の形式化と、MITによる独立検証。もう一つは、OpenAIが大晦日に公開した55本の原稿で、大リーマン予想やGLnのラングランズ相互律、ナビエ–ストークス方程式の爆発までを主張するものだ。 どちらも、まだ「証明された」とは言えない。定義が名前どおりの数学を表しているかの監査、査読、Clay数学研究所の認定は、いずれもこれか...
+      <title>[AI] 5社AI協働の実機デモ動画公開と、Python+SQLite 9/9→v2.2（23/23）実測ガバナンス——異種AI協働の実験報告（6）</title>
+      <link>https://zenn.dev/nexdoor_works/articles/hetero-ai-verification-cycle-06</link>
+      <guid>f59598c46ec5d1f1</guid>
+      <description>NEXDOOR Works の荒井龍起です。 本稿は連載「異種AI協働の実験記録」の第6回です。 前回（第5回）はこちら：「世界初」より欲しかったのは、AI同士が死角を埋め合う協業だった──異種AI協働の実験報告（5） 姉妹記事（note・研究日誌＆制作裏話編）：NEXDOOR Works / 荒井龍起 note これまで第1回〜第5回では、異なる企業のAIを1つの共有空間（MAGI）で協働させ、人間の手動中継ゼロで相互検品まで回す仕組みをテキストと図で報告してきました。 2026年12月31日〜2027年1月1日にかけて、ついにその実機動作を 2本の動画 として公開しました。 日本語・...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -55,10 +55,10 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[AI] 今日の市場ブリーフィング</title>
-      <link>https://zenn.dev/bambampurin/articles/2026-10-06-market-daily</link>
-      <guid>5eb4ce41a2ebf86e</guid>
-      <description>日経平均株価69,946.86達意を牽引した日米主要株式指標の最新データ 米10年債利回り低下とVIX15.01への沈静化が示す市場のリスク許容度 主力株の買戻しとソフトバンクG下落に見る個別銘柄の資金フロー 日経平均株価が前日比+2.40%（+大幅高）となり、69,946.86で取引を終了しました。米国市場でもS&amp;P500およびNASDAQ総合指数が揃って伸長しており、主要各国の株式市場において世界的なリスクオンの動きがデータ上明確に確認できます。 このデータが重要な理由は、株式指数の上昇と不確実性指数の低下が同時に発生している点にあります。市場のボラティリティを示すVIX指数は15....
+      <title>[AI] 既存大規模コード（SVN/C++）でAIに「壊さない修正パッチ」を作らせるSKILL設計と品質ゲート</title>
+      <link>https://zenn.dev/bean_circle_eng/articles/76c4b32131c6cd</link>
+      <guid>5cd11567177c1b43</guid>
+      <description>Claude Code や GitHub Copilot のカスタム SKILL（エージェントへの手順書・ルール定義）を活用する記事は増えています。しかし、その大半は 「新規開発（グリーンフィールド）× TypeScript/Python × GitHub」 を前提としたものです。 一方で、多くの製品開発やエンタープライズ保守の現場は、まったく異なる制約の中にあります。 バージョン管理は SVN、課題管理は Redmine / Jira、パッチ添付ベースでレビューが回る 言語は C / C++（Visual Studio） などの既存大規模コードベースで、フルビルドに数十分かかる ファイ...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
