@@ -11,6 +11,11 @@ on:
         required: false
         default: "false"
         type: boolean
+      deploy_only:
+        description: "記事再収集せずUIと好み設定のみ再デプロイする"
+        required: false
+        default: "false"
+        type: boolean
 
 permissions:
   contents: write
@@ -44,6 +49,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-helium' }}
         run: |
+          if [ "${{ inputs.deploy_only }}" = "true" ]; then
+            cp config/preferences.json docs/data/preferences.json
+            echo "Deploy-only mode: skipped feed collection and synced preferences.json."
+            exit 0
+          fi
           EXTRA_ARGS=""
           if [ "${{ inputs.ignore_seen }}" = "true" ]; then
             EXTRA_ARGS="--ignore-seen"

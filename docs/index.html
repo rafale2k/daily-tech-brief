@@ -25,6 +25,15 @@
         <div class="masthead-top">
           <p class="edition-meta" id="edition-meta" aria-live="polite">読み込み中…</p>
           <div class="masthead-actions">
+            <button
+              type="button"
+              id="prefs-open-btn"
+              class="btn-ghost"
+              aria-haspopup="dialog"
+              aria-controls="prefs-dialog"
+            >
+              好みの重み <span class="prefs-badge" id="prefs-count">0</span>
+            </button>
             <a class="icon-link" href="./feed.xml">RSS</a>
             <button
               type="button"
@@ -68,6 +77,12 @@
         </div>
 
         <div class="search-wrap">
+          <label class="sr-only" for="sort-select">並び順</label>
+          <select id="sort-select" class="select-input select-sm" aria-label="記事の並び順">
+            <option value="recommended">おすすめ順</option>
+            <option value="importance">重要度順</option>
+            <option value="newest">新着順</option>
+          </select>
           <label class="sr-only" for="search-input">記事を検索</label>
           <input
             id="search-input"
@@ -108,6 +123,61 @@
         <p id="footer-stats"></p>
       </div>
     </footer>
+
+    <dialog id="prefs-dialog" class="prefs-dialog" aria-labelledby="prefs-dialog-title">
+      <div class="prefs-dialog-inner">
+        <div class="prefs-dialog-header">
+          <h2 id="prefs-dialog-title" class="prefs-dialog-title">好みの重み付け管理</h2>
+          <button type="button" id="prefs-close-btn" class="btn-ghost" aria-label="閉じる">閉じる</button>
+        </div>
+        <p class="prefs-desc">
+          各記事の「もっと読みたい」「あまり見ない」を押すと、媒体・タグの重みがこの端末に即座に学習され、「おすすめ順」の並び替えに反映されます。
+        </p>
+
+        <div class="prefs-keyword-form">
+          <div class="prefs-kw-row">
+            <label class="sr-only" for="boost-kw-input">優先したいキーワード</label>
+            <input id="boost-kw-input" type="text" class="search-input" placeholder="もっと読みたい語（例: Rust, エージェント）">
+            <button type="button" id="boost-kw-add" class="btn-ghost">＋ 優先追加</button>
+          </div>
+          <div class="prefs-kw-row">
+            <label class="sr-only" for="mute-kw-input">控えめにしたいキーワード</label>
+            <input id="mute-kw-input" type="text" class="search-input" placeholder="あまり見ない語（例: 暗号資産, セール）">
+            <button type="button" id="mute-kw-add" class="btn-ghost">− 控えめ追加</button>
+          </div>
+        </div>
+
+        <div class="prefs-columns">
+          <section class="prefs-box" aria-labelledby="prefs-boost-heading">
+            <h3 id="prefs-boost-heading" class="prefs-box-title">もっと読みたい傾向</h3>
+            <div id="prefs-boost-list" class="prefs-chip-list"></div>
+          </section>
+          <section class="prefs-box" aria-labelledby="prefs-mute-heading">
+            <h3 id="prefs-mute-heading" class="prefs-box-title">あまり読みたくない傾向</h3>
+            <div id="prefs-mute-list" class="prefs-chip-list"></div>
+          </section>
+        </div>
+
+        <div class="prefs-sync-box">
+          <p class="prefs-sync-note">
+            <strong>翌朝の自動巡回＆Gemini要約にも反映するには：</strong>下のボタンで好みJSONをコピーし、GitHub の <code>config/preferences.json</code> に貼り付けて Commit してください（完全無料・トークン不要）。
+          </p>
+          <div class="prefs-sync-actions">
+            <button type="button" id="prefs-copy-btn" class="btn-primary">好みJSONをコピー</button>
+            <a
+              class="icon-link"
+              href="https://github.com/rafale2k/daily-tech-brief/edit/main/config/preferences.json"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHubで config/preferences.json を編集
+            </a>
+            <button type="button" id="prefs-reset-btn" class="btn-danger-ghost">端末の重みをリセット</button>
+          </div>
+          <p id="prefs-copy-status" class="prefs-copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </dialog>
 
     <script src="./assets/app.js" defer></script>
   </body>

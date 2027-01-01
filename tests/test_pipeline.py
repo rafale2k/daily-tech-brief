@@ -226,6 +226,42 @@ class SecurityAndParsingTests(unittest.TestCase):
         self.assertNotIn("evil()", extracted)
         self.assertNotIn("Home About", extracted)
 
+    def test_preference_scoring_and_clamping(self) -> None:
+        from preferences import (
+            format_preferences_for_prompt,
+            sanitize_preferences,
+            score_article_preference,
+        )
+
+        prefs = sanitize_preferences(
+            {
+                "boost_sources": {"Zenn AI": 99},
+                "mute_sources": {"Noisy": 2},
+                "boost_tags": {"エージェント": 3},
+                "mute_tags": {"暗号資産": 4},
+                "boost_keywords": ["Rust"],
+                "mute_keywords": ["広告"],
+            }
+        )
+        self.assertEqual(prefs["boost_sources"]["Zenn AI"], 10)  # clamped
+        high = score_article_preference(
+            source="Zenn AI",
+            title="Rustで作るAIエージェント基盤",
+            tags=["エージェント"],
+            prefs=prefs,
+        )
+        low = score_article_preference(
+            source="Noisy",
+            title="暗号資産の広告まとめ",
+            tags=["暗号資産"],
+            prefs=prefs,
+        )
+        self.assertGreater(high, 0)
+        self.assertLess(low, 0)
+        prompt_text = format_preferences_for_prompt(prefs)
+        self.assertIn("もっと読みたい", prompt_text)
+        self.assertIn("あまり読みたくない", prompt_text)
+
 
 if __name__ == "__main__":
     unittest.main()

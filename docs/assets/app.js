@@ -4,20 +4,40 @@
   const DATE_SLUG_RE = /^\d{4}-\d{2}-\d{2}$/;
   const READ_STORAGE_KEY = "daily-tech-brief:read-ids";
   const THEME_STORAGE_KEY = "daily-tech-brief:theme";
+  const PREFS_STORAGE_KEY = "daily-tech-brief:prefs-v1";
+  const VOTES_STORAGE_KEY = "daily-tech-brief:votes-v1";
+  const MAX_WEIGHT = 10;
+
+  function emptyPrefs() {
+    return {
+      boost_sources: {},
+      mute_sources: {},
+      boost_tags: {},
+      mute_tags: {},
+      boost_keywords: [],
+      mute_keywords: [],
+      updated_at: "",
+    };
+  }
 
   const state = {
     index: null,
     edition: null,
     category: "all",
+    sortMode: "recommended",
     query: "",
     unreadOnly: false,
     readIds: loadReadIds(),
+    serverPrefs: emptyPrefs(),
+    localPrefs: loadLocalPrefs(),
+    votes: loadVotes(), // { articleId: 1 | -1 }
   };
 
   const els = {
     editionMeta: document.getElementById("edition-meta"),
     dateSelect: document.getElementById("date-select"),
     themeToggle: document.getElementById("theme-toggle"),
+    sortSelect: document.getElementById("sort-select"),
     tabs: Array.from(document.querySelectorAll('[role="tab"]')),
     searchInput: document.getElementById("search-input"),
     unreadOnly: document.getElementById("unread-only"),
@@ -30,6 +50,19 @@
     countAi: document.getElementById("count-ai"),
     countIt: document.getElementById("count-it"),
     countSecurity: document.getElementById("count-security"),
+    prefsOpenBtn: document.getElementById("prefs-open-btn"),
+    prefsCloseBtn: document.getElementById("prefs-close-btn"),
+    prefsDialog: document.getElementById("prefs-dialog"),
+    prefsCount: document.getElementById("prefs-count"),
+    prefsBoostList: document.getElementById("prefs-boost-list"),
+    prefsMuteList: document.getElementById("prefs-mute-list"),
+    boostKwInput: document.getElementById("boost-kw-input"),
+    boostKwAdd: document.getElementById("boost-kw-add"),
+    muteKwInput: document.getElementById("mute-kw-input"),
+    muteKwAdd: document.getElementById("mute-kw-add"),
+    prefsCopyBtn: document.getElementById("prefs-copy-btn"),
+    prefsResetBtn: document.getElementById("prefs-reset-btn"),
+    prefsCopyStatus: document.getElementById("prefs-copy-status"),
   };
 
   function safeHttpUrl(raw) {
@@ -54,18 +87,217 @@
         return new Set(parsed.filter((v) => typeof v === "string").slice(-500));
       }
     } catch (_) {
-      // Ignore storage failures in private browsing.
+      // Ignore storage errors.
     }
     return new Set();
   }
 
   function saveReadIds() {
     try {
-      const arr = Array.from(state.readIds).slice(-500);
-      localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(arr));
+      localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(Array.from(state.readIds).slice(-500)));
     } catch (_) {
       // Ignore storage quota issues.
     }
+  }
+
+  function sanitizeWeightMap(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object") return out;
+    for (const [k, v] of Object.entries(raw)) {
+      const key = String(k || "").trim().slice(0, 40);
+      const num = Math.max(0, Math.min(MAX_WEIGHT, Math.round(Number(v) || 0)));
+      if (key && num > 0) out[key] = num;
+    }
+    return out;
+  }
+
+  function sanitizeKeywords(raw) {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const item of raw) {
+      const term = String(item || "").trim().slice(0, 40);
+      const low = term.toLowerCase();
+      if (term && !seen.has(low)) {
+        seen.add(low);
+        out.push(term);
+      }
+    }
+    return out.slice(0, 60);
+  }
+
+  function sanitizePrefs(raw) {
+    if (!raw || typeof raw !== "object") return emptyPrefs();
+    return {
+      boost_sources: sanitizeWeightMap(raw.boost_sources),
+      mute_sources: sanitizeWeightMap(raw.mute_sources),
+      boost_tags: sanitizeWeightMap(raw.boost_tags),
+      mute_tags: sanitizeWeightMap(raw.mute_tags),
+      boost_keywords: sanitizeKeywords(raw.boost_keywords),
+      mute_keywords: sanitizeKeywords(raw.mute_keywords),
+      updated_at: typeof raw.updated_at === "string" ? raw.updated_at.slice(0, 40) : "",
+    };
+  }
+
+  function loadLocalPrefs() {
+    try {
+      const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+      if (raw) return sanitizePrefs(JSON.parse(raw));
+    } catch (_) {
+      // Ignore storage errors.
+    }
+    return emptyPrefs();
+  }
+
+  function saveLocalPrefs() {
+    state.localPrefs.updated_at = new Date().toISOString();
+    try {
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(state.localPrefs));
+    } catch (_) {
+      // Ignore quota errors.
+    }
+    updatePrefsBadge();
+  }
+
+  function loadVotes() {
+    try {
+      const raw = localStorage.getItem(VOTES_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        const clean = {};
+        for (const [k, v] of Object.entries(parsed)) {
+          if (v === 1 || v === -1) clean[k] = v;
+        }
+        return clean;
+      }
+    } catch (_) {
+      // Ignore storage errors.
+    }
+    return {};
+  }
+
+  function saveVotes() {
+    try {
+      const entries = Object.entries(state.votes).slice(-400);
+      localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
+    } catch (_) {
+      // Ignore quota errors.
+    }
+  }
+
+  function mergeWeightMaps(a, b) {
+    const out = { ...a };
+    for (const [k, v] of Object.entries(b)) {
+      out[k] = Math.min(MAX_WEIGHT, (out[k] || 0) + v);
+    }
+    return out;
+  }
+
+  function getEffectivePrefs() {
+    const s = state.serverPrefs;
+    const l = state.localPrefs;
+    return {
+      boost_sources: mergeWeightMaps(s.boost_sources, l.boost_sources),
+      mute_sources: mergeWeightMaps(s.mute_sources, l.mute_sources),
+      boost_tags: mergeWeightMaps(s.boost_tags, l.boost_tags),
+      mute_tags: mergeWeightMaps(s.mute_tags, l.mute_tags),
+      boost_keywords: sanitizeKeywords([...s.boost_keywords, ...l.boost_keywords]),
+      mute_keywords: sanitizeKeywords([...s.mute_keywords, ...l.mute_keywords]),
+      updated_at: l.updated_at || s.updated_at || new Date().toISOString(),
+    };
+  }
+
+  function adjustWeight(mapObj, oppositeMap, key, delta) {
+    const cleanKey = String(key || "").trim().slice(0, 40);
+    if (!cleanKey) return;
+    const current = (mapObj[cleanKey] || 0) - (oppositeMap[cleanKey] || 0) + delta;
+    delete mapObj[cleanKey];
+    delete oppositeMap[cleanKey];
+    if (current > 0) {
+      mapObj[cleanKey] = Math.min(MAX_WEIGHT, current);
+    } else if (current < 0) {
+      oppositeMap[cleanKey] = Math.min(MAX_WEIGHT, -current);
+    }
+  }
+
+  function applyArticleVote(article, desiredVote) {
+    const prevVote = state.votes[article.id] || 0;
+    const nextVote = prevVote === desiredVote ? 0 : desiredVote;
+    const diff = nextVote - prevVote;
+    if (diff === 0) return;
+
+    if (nextVote === 0) {
+      delete state.votes[article.id];
+    } else {
+      state.votes[article.id] = nextVote;
+    }
+
+    // Update source weight (+1/-1) and tag weights (+1/-1)
+    if (article.source) {
+      adjustWeight(state.localPrefs.boost_sources, state.localPrefs.mute_sources, article.source, diff);
+    }
+    const tags = Array.isArray(article.tags) ? article.tags : [];
+    for (const tag of tags) {
+      adjustWeight(state.localPrefs.boost_tags, state.localPrefs.mute_tags, tag, diff);
+    }
+
+    saveVotes();
+    saveLocalPrefs();
+    renderArticles();
+    if (els.prefsDialog.open) {
+      renderPrefsDialog();
+    }
+  }
+
+  function scoreArticle(article, prefs) {
+    let score = 0;
+    const directVote = state.votes[article.id] || 0;
+    score += directVote * 4;
+
+    const srcLow = String(article.source || "").toLowerCase();
+    for (const [k, w] of Object.entries(prefs.boost_sources)) {
+      if (k.toLowerCase() === srcLow) score += w * 2;
+    }
+    for (const [k, w] of Object.entries(prefs.mute_sources)) {
+      if (k.toLowerCase() === srcLow) score -= w * 2;
+    }
+
+    const tagsLow = new Set(
+      (Array.isArray(article.tags) ? article.tags : []).map((t) => String(t).toLowerCase())
+    );
+    const hay = [article.title_ja, article.original_title, article.summary_ja, article.why_it_matters]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    for (const [k, w] of Object.entries(prefs.boost_tags)) {
+      const kl = k.toLowerCase();
+      if (tagsLow.has(kl) || hay.includes(kl)) score += w;
+    }
+    for (const [k, w] of Object.entries(prefs.mute_tags)) {
+      const kl = k.toLowerCase();
+      if (tagsLow.has(kl) || hay.includes(kl)) score -= w;
+    }
+    for (const kw of prefs.boost_keywords) {
+      if (hay.includes(kw.toLowerCase())) score += 3;
+    }
+    for (const kw of prefs.mute_keywords) {
+      if (hay.includes(kw.toLowerCase())) score -= 3;
+    }
+    return score;
+  }
+
+  function updatePrefsBadge() {
+    const p = getEffectivePrefs();
+    const total =
+      Object.keys(p.boost_sources).length +
+      Object.keys(p.mute_sources).length +
+      Object.keys(p.boost_tags).length +
+      Object.keys(p.mute_tags).length +
+      p.boost_keywords.length +
+      p.mute_keywords.length;
+    els.prefsCount.textContent = String(total);
   }
 
   function initTheme() {
@@ -119,9 +351,9 @@
 
   function updateTabCounts(edition) {
     const sections = edition.sections || {};
-    const ai = (sections.ai && sections.ai.articles ? sections.ai.articles.length : 0);
-    const it = (sections.it && sections.it.articles ? sections.it.articles.length : 0);
-    const sec = (sections.security && sections.security.articles ? sections.security.articles.length : 0);
+    const ai = sections.ai && sections.ai.articles ? sections.ai.articles.length : 0;
+    const it = sections.it && sections.it.articles ? sections.it.articles.length : 0;
+    const sec = sections.security && sections.security.articles ? sections.security.articles.length : 0;
     els.countAll.textContent = String(ai + it + sec);
     els.countAi.textContent = String(ai);
     els.countIt.textContent = String(it);
@@ -165,13 +397,47 @@
     return haystack.includes(q);
   }
 
-  function buildArticleCard(article, sectionLabel) {
+  function importancePoints(imp) {
+    if (imp === "high") return 6;
+    if (imp === "medium") return 3;
+    return 0;
+  }
+
+  function sortArticles(articles, prefs) {
+    const copy = [...articles];
+    if (state.sortMode === "newest") {
+      copy.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
+      return copy;
+    }
+    if (state.sortMode === "importance") {
+      copy.sort((a, b) => {
+        const diff = importancePoints(b.importance) - importancePoints(a.importance);
+        if (diff !== 0) return diff;
+        return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+      });
+      return copy;
+    }
+    // recommended: learned preference score + importance + recency
+    copy.sort((a, b) => {
+      const totalB = scoreArticle(b, prefs) + importancePoints(b.importance);
+      const totalA = scoreArticle(a, prefs) + importancePoints(a.importance);
+      if (totalB !== totalA) return totalB - totalA;
+      return String(b.published_at || "").localeCompare(String(a.published_at || ""));
+    });
+    return copy;
+  }
+
+  function buildArticleCard(article, sectionLabel, prefScore) {
     const li = document.createElement("li");
     li.className = "article-card";
     const isRead = state.readIds.has(article.id);
     li.dataset.read = String(isRead);
+    if (prefScore >= 3) {
+      li.dataset.pref = "boosted";
+    } else if (prefScore <= -3) {
+      li.dataset.pref = "muted";
+    }
 
-    // Top metadata row
     const metaRow = document.createElement("div");
     metaRow.className = "article-meta-row";
 
@@ -196,6 +462,18 @@
       badges.appendChild(imp);
     }
 
+    if (prefScore >= 3) {
+      const prefBadge = document.createElement("span");
+      prefBadge.className = "badge badge-pref-up";
+      prefBadge.textContent = `好み +${prefScore}`;
+      badges.appendChild(prefBadge);
+    } else if (prefScore <= -3) {
+      const prefBadge = document.createElement("span");
+      prefBadge.className = "badge badge-pref-down";
+      prefBadge.textContent = `控えめ ${prefScore}`;
+      badges.appendChild(prefBadge);
+    }
+
     const sourceSpan = document.createElement("span");
     sourceSpan.className = "article-source";
     const timeText = formatPublishedTime(article.published_at);
@@ -205,7 +483,6 @@
     metaRow.appendChild(sourceSpan);
     li.appendChild(metaRow);
 
-    // Title link
     const h3 = document.createElement("h3");
     h3.className = "article-title";
     const safeUrl = safeHttpUrl(article.url);
@@ -228,7 +505,6 @@
     }
     li.appendChild(h3);
 
-    // Summary
     if (article.summary_ja) {
       const p = document.createElement("p");
       p.className = "article-summary";
@@ -236,7 +512,6 @@
       li.appendChild(p);
     }
 
-    // Why it matters
     if (article.why_it_matters) {
       const why = document.createElement("p");
       why.className = "article-why";
@@ -247,7 +522,6 @@
       li.appendChild(why);
     }
 
-    // Footer (tags + read button)
     const footer = document.createElement("div");
     footer.className = "article-footer";
 
@@ -261,10 +535,28 @@
       tagList.appendChild(span);
     }
 
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    const vote = state.votes[article.id] || 0;
+
+    const upBtn = document.createElement("button");
+    upBtn.type = "button";
+    upBtn.className = "vote-btn vote-up";
+    upBtn.setAttribute("aria-pressed", String(vote === 1));
+    upBtn.textContent = "👍 もっと読みたい";
+    upBtn.addEventListener("click", () => applyArticleVote(article, 1));
+
+    const downBtn = document.createElement("button");
+    downBtn.type = "button";
+    downBtn.className = "vote-btn vote-down";
+    downBtn.setAttribute("aria-pressed", String(vote === -1));
+    downBtn.textContent = "👎 あまり見ない";
+    downBtn.addEventListener("click", () => applyArticleVote(article, -1));
+
     const readBtn = document.createElement("button");
     readBtn.type = "button";
     readBtn.className = "read-btn";
-    readBtn.textContent = isRead ? "既読（戻す）" : "既読にする";
+    readBtn.textContent = isRead ? "既読（戻す）" : "既読";
     readBtn.addEventListener("click", () => {
       if (state.readIds.has(article.id)) {
         state.readIds.delete(article.id);
@@ -275,8 +567,12 @@
       renderArticles();
     });
 
+    actions.appendChild(upBtn);
+    actions.appendChild(downBtn);
+    actions.appendChild(readBtn);
+
     footer.appendChild(tagList);
-    footer.appendChild(readBtn);
+    footer.appendChild(actions);
     li.appendChild(footer);
 
     return li;
@@ -285,17 +581,17 @@
   function renderArticles() {
     if (!state.edition) return;
     els.articlesRoot.replaceChildren();
+    const prefs = getEffectivePrefs();
 
     const sections = state.edition.sections || {};
-    const orderedIds =
-      state.category === "all" ? ["ai", "it", "security"] : [state.category];
-
+    const orderedIds = state.category === "all" ? ["ai", "it", "security"] : [state.category];
     let shownTotal = 0;
 
     for (const catId of orderedIds) {
       const sec = sections[catId];
       if (!sec) continue;
-      const articles = (Array.isArray(sec.articles) ? sec.articles : []).filter(matchesFilters);
+      const filtered = (Array.isArray(sec.articles) ? sec.articles : []).filter(matchesFilters);
+      const articles = sortArticles(filtered, prefs);
       if (articles.length === 0 && state.category === "all" && (state.query || state.unreadOnly)) {
         continue;
       }
@@ -331,7 +627,8 @@
         const ul = document.createElement("ul");
         ul.className = "article-list";
         for (const art of articles) {
-          ul.appendChild(buildArticleCard(art, sec.label || catId));
+          const score = scoreArticle(art, prefs);
+          ul.appendChild(buildArticleCard(art, sec.label || catId, score));
           shownTotal += 1;
         }
         sectionEl.appendChild(ul);
@@ -350,6 +647,104 @@
     els.footerStats.textContent = `表示中 ${shownTotal} 件 / 本日合計 ${state.edition.total_articles || 0} 件`;
   }
 
+  function renderChipBucket(container, items, onRemove) {
+    container.replaceChildren();
+    if (items.length === 0) {
+      const span = document.createElement("span");
+      span.className = "article-source";
+      span.textContent = "まだ登録がありません";
+      container.appendChild(span);
+      return;
+    }
+    for (const item of items) {
+      const chip = document.createElement("span");
+      chip.className = "pref-chip";
+      chip.textContent = item.label;
+      if (item.removable) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pref-chip-remove";
+        btn.setAttribute("aria-label", `${item.label} を削除`);
+        btn.textContent = "×";
+        btn.addEventListener("click", () => onRemove(item));
+        chip.appendChild(btn);
+      }
+      container.appendChild(chip);
+    }
+  }
+
+  function renderPrefsDialog() {
+    const p = getEffectivePrefs();
+    const boostItems = [
+      ...Object.entries(p.boost_sources).map(([k, w]) => ({
+        kind: "boost_sources",
+        key: k,
+        label: `媒体:${k} (+${w})`,
+        removable: Object.prototype.hasOwnProperty.call(state.localPrefs.boost_sources, k),
+      })),
+      ...Object.entries(p.boost_tags).map(([k, w]) => ({
+        kind: "boost_tags",
+        key: k,
+        label: `#${k} (+${w})`,
+        removable: Object.prototype.hasOwnProperty.call(state.localPrefs.boost_tags, k),
+      })),
+      ...p.boost_keywords.map((k) => ({
+        kind: "boost_keywords",
+        key: k,
+        label: `語:${k}`,
+        removable: state.localPrefs.boost_keywords.includes(k),
+      })),
+    ];
+
+    const muteItems = [
+      ...Object.entries(p.mute_sources).map(([k, w]) => ({
+        kind: "mute_sources",
+        key: k,
+        label: `媒体:${k} (-${w})`,
+        removable: Object.prototype.hasOwnProperty.call(state.localPrefs.mute_sources, k),
+      })),
+      ...Object.entries(p.mute_tags).map(([k, w]) => ({
+        kind: "mute_tags",
+        key: k,
+        label: `#${k} (-${w})`,
+        removable: Object.prototype.hasOwnProperty.call(state.localPrefs.mute_tags, k),
+      })),
+      ...p.mute_keywords.map((k) => ({
+        kind: "mute_keywords",
+        key: k,
+        label: `語:${k}`,
+        removable: state.localPrefs.mute_keywords.includes(k),
+      })),
+    ];
+
+    const handleRemove = (item) => {
+      if (item.kind === "boost_keywords" || item.kind === "mute_keywords") {
+        state.localPrefs[item.kind] = state.localPrefs[item.kind].filter((v) => v !== item.key);
+      } else {
+        delete state.localPrefs[item.kind][item.key];
+      }
+      saveLocalPrefs();
+      renderPrefsDialog();
+      renderArticles();
+    };
+
+    renderChipBucket(els.prefsBoostList, boostItems, handleRemove);
+    renderChipBucket(els.prefsMuteList, muteItems, handleRemove);
+  }
+
+  function addKeyword(kind, inputEl) {
+    const val = inputEl.value.trim().slice(0, 40);
+    if (!val) return;
+    const list = state.localPrefs[kind];
+    if (!list.some((x) => x.toLowerCase() === val.toLowerCase())) {
+      list.push(val);
+    }
+    inputEl.value = "";
+    saveLocalPrefs();
+    renderPrefsDialog();
+    renderArticles();
+  }
+
   function selectCategory(catId) {
     state.category = catId;
     for (const tab of els.tabs) {
@@ -361,6 +756,18 @@
       }
     }
     renderArticles();
+  }
+
+  async function loadServerPreferences() {
+    try {
+      const resp = await fetch("./data/preferences.json", { cache: "no-cache" });
+      if (resp.ok) {
+        state.serverPrefs = sanitizePrefs(await resp.json());
+      }
+    } catch (_) {
+      // Optional file; fall back to empty defaults.
+    }
+    updatePrefsBadge();
   }
 
   async function loadEdition(dateSlug) {
@@ -394,10 +801,71 @@
 
   async function bootstrap() {
     initTheme();
+    updatePrefsBadge();
 
     els.themeToggle.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
       applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    els.sortSelect.addEventListener("change", () => {
+      state.sortMode = els.sortSelect.value;
+      renderArticles();
+    });
+
+    els.prefsOpenBtn.addEventListener("click", () => {
+      els.prefsCopyStatus.textContent = "";
+      renderPrefsDialog();
+      if (typeof els.prefsDialog.showModal === "function") {
+        els.prefsDialog.showModal();
+      } else {
+        els.prefsDialog.setAttribute("open", "");
+      }
+      els.prefsCloseBtn.focus();
+    });
+
+    els.prefsCloseBtn.addEventListener("click", () => {
+      if (typeof els.prefsDialog.close === "function") {
+        els.prefsDialog.close();
+      } else {
+        els.prefsDialog.removeAttribute("open");
+      }
+      els.prefsOpenBtn.focus();
+    });
+
+    els.boostKwAdd.addEventListener("click", () => addKeyword("boost_keywords", els.boostKwInput));
+    els.muteKwAdd.addEventListener("click", () => addKeyword("mute_keywords", els.muteKwInput));
+    els.boostKwInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addKeyword("boost_keywords", els.boostKwInput);
+      }
+    });
+    els.muteKwInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addKeyword("mute_keywords", els.muteKwInput);
+      }
+    });
+
+    els.prefsCopyBtn.addEventListener("click", async () => {
+      const payload = JSON.stringify(getEffectivePrefs(), null, 2);
+      try {
+        await navigator.clipboard.writeText(payload);
+        els.prefsCopyStatus.textContent = "好みJSONをコピーしました。GitHub の config/preferences.json に貼り付けて保存してください。";
+      } catch (_) {
+        els.prefsCopyStatus.textContent = "クリップボードにコピーできませんでした。ブラウザの権限を確認してください。";
+      }
+    });
+
+    els.prefsResetBtn.addEventListener("click", () => {
+      state.localPrefs = emptyPrefs();
+      state.votes = {};
+      saveLocalPrefs();
+      saveVotes();
+      renderPrefsDialog();
+      renderArticles();
+      els.prefsCopyStatus.textContent = "この端末に保存されていた好みの重みをリセットしました。";
     });
 
     for (let i = 0; i < els.tabs.length; i += 1) {
@@ -440,6 +908,8 @@
     els.dateSelect.addEventListener("change", () => {
       loadEdition(els.dateSelect.value);
     });
+
+    await loadServerPreferences();
 
     try {
       const resp = await fetch("./data/index.json", { cache: "no-cache" });

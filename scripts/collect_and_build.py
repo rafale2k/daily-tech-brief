@@ -16,7 +16,8 @@ REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from feeds import RawArticle, enrich_article_with_primary_source, fetch_feed  # noqa: E402
-from site_builder import load_seen_state, save_seen_state, write_edition_and_index  # noqa: E402
+from preferences import load_preferences, score_article_preference  # noqa: E402
+from site_builder import load_seen_state, safe_resolve_child, save_seen_state, write_edition_and_index  # noqa: E402
 from summarizer import summarize_category, summarize_daily_overview  # noqa: E402
 
 
@@ -25,6 +26,7 @@ def collect_articles(
     *,
     seen: dict[str, str],
     ignore_seen: bool = False,
+    prefs: dict | None = None,
 ) -> tuple[dict[str, list[RawArticle]], list[str]]:
     """Fetch all configured feeds in parallel, deduplicate, and group by category."""
     lookback_hours = int(config.get("lookback_hours", 48))
@@ -62,10 +64,25 @@ def collect_articles(
             global_seen.add(art.id)
             by_source.setdefault(art.source, []).append(art)
 
-        # Order sources by their newest article first, then interleave round-robin
+        # Order sources by preference score first, then newest article, and interleave round-robin
+        for q in by_source.values():
+            q.sort(
+                key=lambda a: (
+                    score_article_preference(
+                        source=a.source, title=a.title, excerpt=a.excerpt, prefs=prefs
+                    ),
+                    a.published_at,
+                ),
+                reverse=True,
+            )
         source_queues = sorted(
             by_source.values(),
-            key=lambda q: q[0].published_at,
+            key=lambda q: (
+                score_article_preference(
+                    source=q[0].source, title=q[0].title, excerpt=q[0].excerpt, prefs=prefs
+                ),
+                q[0].published_at,
+            ),
             reverse=True,
         )
         picked: list[RawArticle] = []
@@ -90,10 +107,12 @@ def run_pipeline(
     *,
     config_path: Path,
     docs_dir: Path,
+    prefs_path: Path | None = None,
     use_ai: bool = True,
     ignore_seen: bool = False,
 ) -> dict:
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    prefs = load_preferences(prefs_path)
     tz_name = str(config.get("timezone", "Asia/Tokyo"))
     tz = ZoneInfo(tz_name)
     now_local = dt.datetime.now(tz)
@@ -104,7 +123,7 @@ def run_pipeline(
     seen = load_seen_state(data_dir, retention_days=retention_days)
 
     grouped_raw, feed_warnings = collect_articles(
-        config, seen=seen, ignore_seen=ignore_seen
+        config, seen=seen, ignore_seen=ignore_seen, prefs=prefs
     )
 
     # Enrich selected articles with primary-source page body text in parallel
@@ -138,6 +157,7 @@ def run_pipeline(
                 category_label=cat["label"],
                 articles=grouped_raw.get(cat["id"], []),
                 use_ai=use_ai,
+                prefs=prefs,
             ): cat
             for cat in categories
         }
@@ -166,6 +186,7 @@ def run_pipeline(
         date_label=date_slug,
         all_articles=all_articles,
         use_ai=use_ai,
+        prefs=prefs,
     )
 
     edition = {
@@ -183,6 +204,18 @@ def run_pipeline(
         },
     }
 
+    existing_edition_path = safe_resolve_child(data_dir, f"{date_slug}.json")
+    prefs_out = safe_resolve_child(data_dir, "preferences.json")
+    data_dir.mkdir(parents=True, exist_ok=True)
+    prefs_out.write_text(
+        json.dumps(prefs, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    if not all_articles and existing_edition_path.exists() and not ignore_seen:
+        # Preserve today's already-generated edition instead of overwriting with 0 items
+        return json.loads(existing_edition_path.read_text(encoding="utf-8"))
+
     write_edition_and_index(
         docs_dir,
         edition,
@@ -199,6 +232,12 @@ def main() -> int:
         type=Path,
         default=REPO_ROOT / "config" / "sources.json",
         help="Path to sources.json",
+    )
+    parser.add_argument(
+        "--prefs",
+        type=Path,
+        default=REPO_ROOT / "config" / "preferences.json",
+        help="Path to preferences.json",
     )
     parser.add_argument(
         "--docs-dir",
@@ -221,6 +260,7 @@ def main() -> int:
     edition = run_pipeline(
         config_path=args.config,
         docs_dir=args.docs_dir,
+        prefs_path=args.prefs,
         use_ai=not args.no_ai,
         ignore_seen=args.ignore_seen,
     )
