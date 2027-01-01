@@ -15,6 +15,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 from feeds import (  # noqa: E402
     article_id_from_url,
     clean_plain_text,
+    extract_primary_text_from_html,
     normalize_url_for_dedup,
     parse_feed_xml,
     validate_http_url,
@@ -208,6 +209,22 @@ class SecurityAndParsingTests(unittest.TestCase):
         self.assertEqual(warnings, [])
         sources_picked = {a.source for a in grouped["ai"]}
         self.assertEqual(sources_picked, {"NoisyFeed", "OfficialBlog"})
+
+    def test_extract_primary_text_from_html_strips_scripts_and_nav(self) -> None:
+        sample = (
+            "<html><head><style>.x{color:red}</style><script>alert(1)</script></head>"
+            "<body><nav>Home About Contact Menu Navigation Links Here</nav>"
+            "<article><p>This is a primary source paragraph describing a major AI release in detail.</p>"
+            "<script>evil()</script>"
+            "<p>Second paragraph explains concrete benchmark improvements and security mitigations.</p></article>"
+            "<footer>Copyright 2027 Example Corp All Rights Reserved</footer></body></html>"
+        )
+        extracted = extract_primary_text_from_html(sample)
+        self.assertIn("major AI release", extracted)
+        self.assertIn("security mitigations", extracted)
+        self.assertNotIn("alert(1)", extracted)
+        self.assertNotIn("evil()", extracted)
+        self.assertNotIn("Home About", extracted)
 
 
 if __name__ == "__main__":

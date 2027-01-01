@@ -15,7 +15,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from feeds import RawArticle, fetch_feed  # noqa: E402
+from feeds import RawArticle, enrich_article_with_primary_source, fetch_feed  # noqa: E402
 from site_builder import load_seen_state, save_seen_state, write_edition_and_index  # noqa: E402
 from summarizer import summarize_category, summarize_daily_overview  # noqa: E402
 
@@ -106,6 +106,22 @@ def run_pipeline(
     grouped_raw, feed_warnings = collect_articles(
         config, seen=seen, ignore_seen=ignore_seen
     )
+
+    # Enrich selected articles with primary-source page body text in parallel
+    flat_refs: list[tuple[str, int, RawArticle]] = [
+        (cat_id, idx, art)
+        for cat_id, items in grouped_raw.items()
+        for idx, art in enumerate(items)
+    ]
+    if flat_refs:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            future_to_ref = {
+                pool.submit(enrich_article_with_primary_source, art): (cat_id, idx)
+                for cat_id, idx, art in flat_refs
+            }
+            for fut in concurrent.futures.as_completed(future_to_ref):
+                cat_id, idx = future_to_ref[fut]
+                grouped_raw[cat_id][idx] = fut.result()
 
     sections: dict[str, dict] = {}
     all_articles: list[dict] = []

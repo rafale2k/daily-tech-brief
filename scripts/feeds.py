@@ -15,10 +15,25 @@ from dataclasses import dataclass
 from typing import Any
 
 MAX_FEED_BYTES = 2 * 1024 * 1024  # 2 MiB hard cap per feed
+MAX_ARTICLE_BYTES = 1 * 1024 * 1024  # 1 MiB hard cap per article page
 REQUEST_TIMEOUT_SEC = 15
+ARTICLE_TIMEOUT_SEC = 10
 USER_AGENT = "DailyTechBriefBot/1.0 (+https://github.com/daily-tech-brief)"
 
 _UNSAFE_XML_PATTERN = re.compile(rb"<!(?:DOCTYPE|ENTITY)\b", re.IGNORECASE)
+_NOISE_BLOCK_PATTERN = re.compile(
+    r"<(script|style|noscript|svg|nav|header|footer|aside|form)\b[^>]*>.*?</\1>",
+    re.IGNORECASE | re.DOTALL,
+)
+_ARTICLE_CONTAINER_PATTERN = re.compile(
+    r"<(article|main)\b[^>]*>(.*?)</\1>",
+    re.IGNORECASE | re.DOTALL,
+)
+_PARAGRAPH_PATTERN = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
+_META_DESC_PATTERN = re.compile(
+    r'<meta\b[^>]*(?:name=["\'](?:description|twitter:description)["\']|property=["\']og:description["\'])[^>]*content=["\']([^"\']+)["\']',
+    re.IGNORECASE,
+)
 _HTML_TAG_PATTERN = re.compile(r"<[^>]+>")
 _WHITESPACE_PATTERN = re.compile(r"\s+")
 _TRACKING_PARAM_PREFIXES = ("utm_", "fbclid", "gclid", "mc_cid", "mc_eid", "ref")
@@ -36,6 +51,7 @@ class RawArticle:
     url: str
     published_at: str
     excerpt: str
+    body_text: str = ""
 
 
 def validate_http_url(url: str, *, require_https: bool = False) -> str | None:
@@ -285,3 +301,78 @@ def fetch_feed(
         return [], f"{name}: XML parse failed ({exc})"
 
     return items, None
+
+
+def extract_primary_text_from_html(raw_html: str, *, max_len: int = 1800) -> str:
+    """Extract clean article body text from untrusted HTML safely."""
+    if not raw_html:
+        return ""
+    stripped = _NOISE_BLOCK_PATTERN.sub(" ", raw_html)
+
+    container_match = _ARTICLE_CONTAINER_PATTERN.search(stripped)
+    scope = container_match.group(2) if container_match else stripped
+
+    paragraphs = [
+        clean_plain_text(p, max_len=500)
+        for p in _PARAGRAPH_PATTERN.findall(scope)
+    ]
+    meaningful = [p for p in paragraphs if len(p) >= 35]
+    if meaningful:
+        joined = " ".join(meaningful)
+        if len(joined) > max_len:
+            return joined[: max_len - 1].rstrip() + "…"
+        return joined
+
+    meta_match = _META_DESC_PATTERN.search(raw_html)
+    if meta_match:
+        return clean_plain_text(meta_match.group(1), max_len=max_len)
+
+    return clean_plain_text(scope, max_len=max_len)
+
+
+def enrich_article_with_primary_source(article: RawArticle) -> RawArticle:
+    """Fetch the primary source HTTPS article page and attach extracted body text."""
+    url = validate_http_url(article.url, require_https=True)
+    if not url:
+        return article
+
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.1",
+        },
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=ARTICLE_TIMEOUT_SEC) as resp:
+            final_url = validate_http_url(resp.geturl(), require_https=True)
+            content_type = (resp.headers.get("Content-Type") or "").lower()
+            if not final_url or ("html" not in content_type and "xml" not in content_type and content_type):
+                return article
+            payload = resp.read(MAX_ARTICLE_BYTES + 1)
+            if len(payload) > MAX_ARTICLE_BYTES:
+                payload = payload[:MAX_ARTICLE_BYTES]
+            decoded = payload.decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return article
+
+    extracted = extract_primary_text_from_html(decoded, max_len=1800)
+    if not extracted:
+        return article
+
+    better_excerpt = article.excerpt
+    if len(better_excerpt) < 80:
+        better_excerpt = extracted[:320].rstrip() + ("…" if len(extracted) > 320 else "")
+
+    return RawArticle(
+        id=article.id,
+        category=article.category,
+        source=article.source,
+        lang=article.lang,
+        title=article.title,
+        url=article.url,
+        published_at=article.published_at,
+        excerpt=better_excerpt,
+        body_text=extracted,
+    )
