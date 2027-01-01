@@ -2,14 +2,14 @@
 <rss version="2.0">
   <channel>
     <title>Daily Tech Brief（AI / IT / セキュリティ日刊）</title>
-    <description>2027-01-02 のAI・IT・セキュリティ動向（全27件）</description>
+    <description>2027-01-02 のAI・IT・セキュリティ動向（全25件）</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:22:20 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:33:21 +0000</lastBuildDate>
     <item>
-      <title>[AI] AI時代の理解負債 — DIKUWモデルで考える開発の引き継ぎ</title>
-      <link>https://zenn.dev/bur/articles/ai-understanding-debt-dikuw</link>
-      <guid>12d0a9c1e89bee37</guid>
-      <description>AIによってコードを書く速度は上がった。しかし、新しい開発メンバーやAIエージェントがプロジェクトの設計意図を理解する速度も、同じように上がっているだろうか。 仕様駆動開発（Spec-Driven Development）を前提としたプロジェクトでは、少なくとも次の3セットを整備したい。 これらによって、何を作り、どう開発を進めるかを共有できる。しかし、それだけでプロジェクトの文脈を十分に引き継げるとは限らない。 ラッセル・アコフは1989年の論文 From Data to Wisdom で、データ・情報・知識・理解・知恵を区別している。これをソフトウェア開発に当てはめて整理すると、次の...
+      <title>[AI] AIエージェントのためのソフトウェア開発スキル集「agent-skills」を公開しました</title>
+      <link>https://zenn.dev/naoyoshinori/articles/b51b4a9e805209</link>
+      <guid>1243b164cc8d80ed</guid>
+      <description>AIコーディングエージェントに実装やリファクタリングを任せると、ドメインの責務を考慮しないファイル分割や、テストを通すためだけの場当たり的な修正が発生することがあります。こうした問題に対して、モデルや開発ツールごとの細かなプロンプト調整ではなく、ソフトウェア開発における判断基準そのものを再利用できる形にしたいと考え、スキル集 naoyoshinori/agent-skills を公開しました。 収録しているのは、特定のプログラミング言語やフレームワーク、AIモデルに依存しない3つの SKILL.md です。 本稿では、Agent Skillsの仕組みを簡単に振り返ったうえで、公開した3つ...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -34,10 +34,10 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[AI] 「システム設計を学ぶゲーム」を作り始めたら、1週間で夜の街を歩くゲームになった</title>
-      <link>https://zenn.dev/chouakira/articles/debagu-game-found-its-core</link>
-      <guid>3ae561323397ae60</guid>
-      <description>連載「AIと作るブラウザゲーム『出刃宮』制作記」の1本目です。コードの解説はせず、何を考えて決めたかを書きます。 2026年12月20日、私はシステム設計を学ぶためのブラウザゲームを作り始めました。「一度しか買っていないのに、なぜ二重に引き落とされたのか」といった問題を、カードを出しながら解いていくゲームです。 6日後に作っていたのは、夜の城下町を歩き、出会った相手と太鼓を叩いたり、刀を交えたりするゲームでした。学ぶ要素は消えていませんが、主役ではなくなっています。 作っているのは『出刃宮（デバグウ）』という作品です。仕事を失ったエンジニアのアキラが、終わったサービスや直されなくなった機...
+      <title>[AI] 年末に辞書が検証され、元日に予想が降ってきた — ラングランズとOpenAI math 55本</title>
+      <link>https://zenn.dev/bartomo/articles/langlands-openai-math-55</link>
+      <guid>5c03c3c6364cfc06</guid>
+      <description>証明の生産速度が、検証の速度を追い越した。2027年に律速になるのは、定理の発見ではなく、定義の監査である。 2026年の年末から2027年の元日にかけて、数学で二つの大きな出来事が続いた。一つは、ラングランズ・プログラムの中心部をLeanで証明したとする1,816万行の形式化と、MITによる独立検証。もう一つは、OpenAIが大晦日に公開した55本の原稿で、大リーマン予想やGLnのラングランズ相互律、ナビエ–ストークス方程式の爆発までを主張するものだ。 どちらも、まだ「証明された」とは言えない。定義が名前どおりの数学を表しているかの監査、査読、Clay数学研究所の認定は、いずれもこれか...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -55,10 +55,10 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[AI] Claude Codeで設計してCodexに疑わせる 4回レビューさせて分かった癖</title>
-      <link>https://zenn.dev/masayan1126/articles/claude-code-design-codex-review</link>
-      <guid>63af0a50d503a879</guid>
-      <description>Claude Codeで設計と実装をして、レビューはCodexに投げる。ワイは今、この分担がいちばんしっくりきてる。 理由は単純で、作った本人に採点させると甘くなるからや。AIも同じで、自分が選んだ方針に引きずられる。せやから、別の会社の、経緯を知らんAIに疑ってもらう。 OpenAIが公式のプラグインを出してるので、Claude Codeの画面から出ずにこれができる。この記事では、使い方に加えて、わざと問題を仕込んだコードを、ワイが4回レビューさせた結果を紹介するで。先に言うとくと、4回やっても見つからん問題があった。 コマンドと仕様は、2026年12月24日に公式リポジトリのREAD...
+      <title>[AI] 今日の市場ブリーフィング</title>
+      <link>https://zenn.dev/bambampurin/articles/2026-10-06-market-daily</link>
+      <guid>5eb4ce41a2ebf86e</guid>
+      <description>日経平均株価69,946.86達意を牽引した日米主要株式指標の最新データ 米10年債利回り低下とVIX15.01への沈静化が示す市場のリスク許容度 主力株の買戻しとソフトバンクG下落に見る個別銘柄の資金フロー 日経平均株価が前日比+2.40%（+大幅高）となり、69,946.86で取引を終了しました。米国市場でもS&amp;P500およびNASDAQ総合指数が揃って伸長しており、主要各国の株式市場において世界的なリスクオンの動きがデータ上明確に確認できます。 このデータが重要な理由は、株式指数の上昇と不確実性指数の低下が同時に発生している点にあります。市場のボラティリティを示すVIX指数は15....
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -66,13 +66,6 @@
       <link>https://www.itmedia.co.jp/news/article/2612/31/2000004474/</link>
       <guid>ed30332d3f138cc4</guid>
       <description>スマホなら口元に寄せるだけの音声入力も、PCではそうもいかない。そこで欲しくなるのが、5つのボタンとマイクを備えた「SecondBrain VoicePad」だ。声でAIに仕事を頼み、選んだ英文をその場で訳し、会議も議事録にする。便利な機能が多すぎて、今度はボタンが足りない。発売前のサンプルを、背後で動く「Genspark」のサービスごと試した。
-注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
-    </item>
-    <item>
-      <title>[IT・開発] Statular (YC S23) Is Hiring a Founding Legal Engineer</title>
-      <link>https://www.workatastartup.com/jobs/130666</link>
-      <guid>f00ba20a2ef7f216</guid>
-      <description>Article URL: https://www.workatastartup.com/jobs/130666 Comments URL: https://news.ycombinator.com/item?id=51148842 Points: 0 # Comments: 0
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -90,13 +83,6 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[IT・開発] Chongqing on Cyberpunk 35mm</title>
-      <link>https://shellzine.net/chongqing-on-cyberpunk-35mm/</link>
-      <guid>8a7dfd7dd9aaed3a</guid>
-      <description>Article URL: https://shellzine.net/chongqing-on-cyberpunk-35mm/ Comments URL: https://news.ycombinator.com/item?id=51148479 Points: 33 # Comments: 6
-注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
-    </item>
-    <item>
       <title>[IT・開発] 「便通が良くなる」「コレステロール値や鉄分レベルを変化させる」などコーヒーが体に及ぼす意外な影響7選</title>
       <link>https://gigazine.net/news/20270101-7-weirdest-things-coffee-does-body/</link>
       <guid>00795d02cd0dfcd5</guid>
@@ -111,13 +97,6 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[IT・開発] Crusader Kings III and AI Use</title>
-      <link>https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/</link>
-      <guid>9f820c21494a961e</guid>
-      <description>Article URL: https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/ Comments URL: https://news.ycombinator.com/item?id=51148392 Points: 24 # Comments: 2
-注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
-    </item>
-    <item>
       <title>[IT・開発] 無料でAIエージェントの利用先を定額プラン・割安API・無料枠の3段階で自動切り替えしトークン消費も抑えて作業を止めずに続けられるオープンソースのAIルーター「9Router」、40以上のプロバイダーに対応しセルフホストも可能</title>
       <link>https://gigazine.net/news/20270101-9router/</link>
       <guid>3333db1dc12ce6bd</guid>
@@ -129,6 +108,13 @@
       <link>https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/</link>
       <guid>c84e675bae6bdab6</guid>
       <description>When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog .
+注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
+    </item>
+    <item>
+      <title>[IT・開発] 「Grok 5」のベータ版がリリースされる、Claude Opus 5.6やGPT-6.3 Astraと競る性能でコスパ良好</title>
+      <link>https://gigazine.net/news/20270101-grok-5-beta/</link>
+      <guid>667c666cc0e67ffa</guid>
+      <description>SpaceX Super Intelligence(SpaceXSI)がAIモデル「Grok 5」を現地時間の2026年12月31日に発表しました。OpenAIやAnthropicのフラッグシップモデルと競合する性能を備えており、記事作成時点ではベータ版として一部のユーザーに提供されています。 続きを読む...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
