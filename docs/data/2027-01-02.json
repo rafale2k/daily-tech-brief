@@ -1,10 +1,10 @@
 {
   "date": "2027-01-02",
   "timezone": "Asia/Tokyo",
-  "generated_at": "2027-01-02T02:40:54+09:00",
+  "generated_at": "2027-01-02T02:44:05+09:00",
   "headline": "2027-01-02 のAI・IT・セキュリティ動向（全27件）",
   "highlights": [
-    "【AI】iPhoneで文字を打ちたくなくて、日本語キーボードを自作した（Zenn AI）",
+    "【AI】くずし字 OCR を学習データに含まれない 37 ページで実測した（NDL古典籍OCR-Lite + Gemini 校正）（Zenn AI）",
     "【AI】図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック（ITmedia AI+）",
     "【AI】Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data（Hugging Face Blog）"
   ],
@@ -17,15 +17,15 @@
       "lead": "AIカテゴリの最新9件を収集しました。",
       "articles": [
         {
-          "id": "7356d87706dccfc9",
+          "id": "1cb5802eea5c8348",
           "category": "ai",
           "source": "Zenn AI",
           "lang": "ja",
-          "url": "https://zenn.dev/libart/articles/6053c5908edb69",
-          "published_at": "2027-01-01T12:42:58Z",
-          "original_title": "iPhoneで文字を打ちたくなくて、日本語キーボードを自作した",
-          "title_ja": "iPhoneで文字を打ちたくなくて、日本語キーボードを自作した",
-          "summary_ja": "iPhoneで文字を打ちたくない。 そう思っていたはずなのに、気づけば日本語キーボードを自作していました。最近直しているのは、空白キーの非同期処理です。 MacではメールもメモもAIへの指示も、声で書くことが増えました。iPhoneでも同じように使いたかったんですが、いくつか音声入力アプリを試してみると、録音のために別の画面を開いて戻る操作が気になりました。 欲しかったのは、今書いている画面で話して、その場所に文章が入り、間違えた一文字だけ手で直せるもの。それを端末内のAIで動かしたい。 そこで、Mac向けに作っていたローカルAI音声入力アプリ「Orqnote」のiOS版を作り始めました...",
+          "url": "https://zenn.dev/ocrjp/articles/9bef8540ca2a2e",
+          "published_at": "2027-01-01T07:32:15Z",
+          "original_title": "くずし字 OCR を学習データに含まれない 37 ページで実測した（NDL古典籍OCR-Lite + Gemini 校正）",
+          "title_ja": "くずし字 OCR を学習データに含まれない 37 ページで実測した（NDL古典籍OCR-Lite + Gemini 校正）",
+          "summary_ja": "くずし字 OCR の精度を、公開学習データに含まれない 37 ページで測りました。専用 OCR の下読みに生成 AI の校正を足すとどれだけ改善するか、AI だけに読ませるとどうなるかをまとめます。測ったのは筆者が運営するサービスに組み込んでいる構成です。 くずし字の OCR は「デモの画像ではよく読めるが、手元の資料だとどうか分からない」ことが多いです。デモに使われるページが、モデルの学習データに入っている場合もあります。 そこで、学習データに含まれないことを確かめたページだけで測りました。 処理は 2 段階です。 下読み：国立国会図書館が公開している古典籍 OCR（NDL古典籍OCR...",
           "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
           "importance": "normal",
           "tags": [
@@ -85,15 +85,15 @@
           ]
         },
         {
-          "id": "f59598c46ec5d1f1",
+          "id": "28c9be682db457cc",
           "category": "ai",
           "source": "Zenn AI",
           "lang": "ja",
-          "url": "https://zenn.dev/nexdoor_works/articles/hetero-ai-verification-cycle-06",
-          "published_at": "2027-01-01T12:39:28Z",
-          "original_title": "5社AI協働の実機デモ動画公開と、Python+SQLite 9/9→v2.2（23/23）実測ガバナンス——異種AI協働の実験報告（6）",
-          "title_ja": "5社AI協働の実機デモ動画公開と、Python+SQLite 9/9→v2.2（23/23）実測ガバナンス——異種AI協働の実験報告（6）",
-          "summary_ja": "NEXDOOR Works の荒井龍起です。 本稿は連載「異種AI協働の実験記録」の第6回です。 前回（第5回）はこちら：「世界初」より欲しかったのは、AI同士が死角を埋め合う協業だった──異種AI協働の実験報告（5） 姉妹記事（note・研究日誌＆制作裏話編）：NEXDOOR Works / 荒井龍起 note これまで第1回〜第5回では、異なる企業のAIを1つの共有空間（MAGI）で協働させ、人間の手動中継ゼロで相互検品まで回す仕組みをテキストと図で報告してきました。 2026年12月31日〜2027年1月1日にかけて、ついにその実機動作を 2本の動画 として公開しました。 日本語・...",
+          "url": "https://zenn.dev/educraftlab/articles/3118f442b5a51c",
+          "published_at": "2027-01-01T07:26:32Z",
+          "original_title": "予算0円・完全在宅で30日チャレンジ Day 7 — Latpeed開設・ショート動画4本展開・MiriCanvas月上限達成",
+          "title_ja": "予算0円・完全在宅で30日チャレンジ Day 7 — Latpeed開設・ショート動画4本展開・MiriCanvas月上限達成",
+          "summary_ja": "※ 本記事は、著者自身の一次体験・作業記録をもとに、AIアシスタントを活用して構成・推敲・日本語翻訳を行ったものです。公開前に著者本人が内容を確認しています。 予算0円・完全在宅でAIと一緒に進めている30日チャレンジも、ついに 1週間目（Day 7） を迎えました。 この日は新しいものを闇雲に増やすよりも、これまで整えてきた電子書籍・テンプレート・メンタリングの「売り場と導線」を強くする一日にしました。手数料の低い販売リンク型サービス「Latpeed（ラピード）」を開設し、前日作った4本のショート動画をPinterestとYouTubeへ同時展開。さらに午後のストックイラスト制作では、...",
           "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
           "importance": "normal",
           "tags": [
@@ -136,15 +136,15 @@
           ]
         },
         {
-          "id": "5cd11567177c1b43",
+          "id": "ad18ceea5627be59",
           "category": "ai",
           "source": "Zenn AI",
           "lang": "ja",
-          "url": "https://zenn.dev/bean_circle_eng/articles/76c4b32131c6cd",
-          "published_at": "2027-01-01T12:38:49Z",
-          "original_title": "既存大規模コード（SVN/C++）でAIに「壊さない修正パッチ」を作らせるSKILL設計と品質ゲート",
-          "title_ja": "既存大規模コード（SVN/C++）でAIに「壊さない修正パッチ」を作らせるSKILL設計と品質ゲート",
-          "summary_ja": "Claude Code や GitHub Copilot のカスタム SKILL（エージェントへの手順書・ルール定義）を活用する記事は増えています。しかし、その大半は 「新規開発（グリーンフィールド）× TypeScript/Python × GitHub」 を前提としたものです。 一方で、多くの製品開発やエンタープライズ保守の現場は、まったく異なる制約の中にあります。 バージョン管理は SVN、課題管理は Redmine / Jira、パッチ添付ベースでレビューが回る 言語は C / C++（Visual Studio） などの既存大規模コードベースで、フルビルドに数十分かかる ファイ...",
+          "url": "https://zenn.dev/studio_ninka/articles/611a8d3608a9f6",
+          "published_at": "2027-01-01T07:15:56Z",
+          "original_title": "なぜ「性能・機能・構造」の3つに分けて開発するのか：お客様の声をすばやく設計に活かす仕様書の考え方【前編】",
+          "title_ja": "なぜ「性能・機能・構造」の3つに分けて開発するのか：お客様の声をすばやく設計に活かす仕様書の考え方【前編】",
+          "summary_ja": "京都の STUDIO NINKA で、三代目の自家製ガス焙煎機をつくっています。第 1 話では、V 字モデルと DevOps を組み合わせた開発の全体像を書きました。 第 2 話は、その土台にしている 仕様書と課題管理 の話です。前編と後編に分けて書きます。 前編（この記事）：なぜ仕様書を「性能・機能・構造」の 3 つに分けたのか 後編：計算と事実を混ぜない工夫と、課題一覧の回し方 メーカーで身につけてきた開発の進め方が、若い世代の方や、これから商品開発に携わる方の役に少しでも立てばと思っています。 ※本連載は STUDIO NINKA の開発記録です。ガス火・高温を扱う機器であり、DI...",
           "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
           "importance": "normal",
           "tags": [
@@ -498,9 +498,9 @@
     "feed_warnings": [],
     "ai_enabled": true,
     "notes": [
-      "[AI] GEMINI_API_KEY 未設定のため原文抜粋で表示しています。",
-      "[IT・開発] GEMINI_API_KEY 未設定のため原文抜粋で表示しています。",
-      "[セキュリティ] GEMINI_API_KEY 未設定のため原文抜粋で表示しています。"
+      "[AI] Gemini要約フォールバック (gemini-3.5-flash-lite: HTTPError (HTTP 402))",
+      "[IT・開発] Gemini要約フォールバック (gemini-3.5-flash-lite: HTTPError (HTTP 402))",
+      "[セキュリティ] Gemini要約フォールバック (gemini-3.5-flash-lite: HTTPError (HTTP 402))"
     ]
   }
 }

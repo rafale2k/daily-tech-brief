@@ -4,12 +4,12 @@
     <title>Daily Tech Brief（AI / IT / セキュリティ日刊）</title>
     <description>2027-01-02 のAI・IT・セキュリティ動向（全27件）</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:41:07 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:44:08 +0000</lastBuildDate>
     <item>
-      <title>[AI] iPhoneで文字を打ちたくなくて、日本語キーボードを自作した</title>
-      <link>https://zenn.dev/libart/articles/6053c5908edb69</link>
-      <guid>7356d87706dccfc9</guid>
-      <description>iPhoneで文字を打ちたくない。 そう思っていたはずなのに、気づけば日本語キーボードを自作していました。最近直しているのは、空白キーの非同期処理です。 MacではメールもメモもAIへの指示も、声で書くことが増えました。iPhoneでも同じように使いたかったんですが、いくつか音声入力アプリを試してみると、録音のために別の画面を開いて戻る操作が気になりました。 欲しかったのは、今書いている画面で話して、その場所に文章が入り、間違えた一文字だけ手で直せるもの。それを端末内のAIで動かしたい。 そこで、Mac向けに作っていたローカルAI音声入力アプリ「Orqnote」のiOS版を作り始めました...
+      <title>[AI] くずし字 OCR を学習データに含まれない 37 ページで実測した（NDL古典籍OCR-Lite + Gemini 校正）</title>
+      <link>https://zenn.dev/ocrjp/articles/9bef8540ca2a2e</link>
+      <guid>1cb5802eea5c8348</guid>
+      <description>くずし字 OCR の精度を、公開学習データに含まれない 37 ページで測りました。専用 OCR の下読みに生成 AI の校正を足すとどれだけ改善するか、AI だけに読ませるとどうなるかをまとめます。測ったのは筆者が運営するサービスに組み込んでいる構成です。 くずし字の OCR は「デモの画像ではよく読めるが、手元の資料だとどうか分からない」ことが多いです。デモに使われるページが、モデルの学習データに入っている場合もあります。 そこで、学習データに含まれないことを確かめたページだけで測りました。 処理は 2 段階です。 下読み：国立国会図書館が公開している古典籍 OCR（NDL古典籍OCR...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -34,10 +34,10 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[AI] 5社AI協働の実機デモ動画公開と、Python+SQLite 9/9→v2.2（23/23）実測ガバナンス——異種AI協働の実験報告（6）</title>
-      <link>https://zenn.dev/nexdoor_works/articles/hetero-ai-verification-cycle-06</link>
-      <guid>f59598c46ec5d1f1</guid>
-      <description>NEXDOOR Works の荒井龍起です。 本稿は連載「異種AI協働の実験記録」の第6回です。 前回（第5回）はこちら：「世界初」より欲しかったのは、AI同士が死角を埋め合う協業だった──異種AI協働の実験報告（5） 姉妹記事（note・研究日誌＆制作裏話編）：NEXDOOR Works / 荒井龍起 note これまで第1回〜第5回では、異なる企業のAIを1つの共有空間（MAGI）で協働させ、人間の手動中継ゼロで相互検品まで回す仕組みをテキストと図で報告してきました。 2026年12月31日〜2027年1月1日にかけて、ついにその実機動作を 2本の動画 として公開しました。 日本語・...
+      <title>[AI] 予算0円・完全在宅で30日チャレンジ Day 7 — Latpeed開設・ショート動画4本展開・MiriCanvas月上限達成</title>
+      <link>https://zenn.dev/educraftlab/articles/3118f442b5a51c</link>
+      <guid>28c9be682db457cc</guid>
+      <description>※ 本記事は、著者自身の一次体験・作業記録をもとに、AIアシスタントを活用して構成・推敲・日本語翻訳を行ったものです。公開前に著者本人が内容を確認しています。 予算0円・完全在宅でAIと一緒に進めている30日チャレンジも、ついに 1週間目（Day 7） を迎えました。 この日は新しいものを闇雲に増やすよりも、これまで整えてきた電子書籍・テンプレート・メンタリングの「売り場と導線」を強くする一日にしました。手数料の低い販売リンク型サービス「Latpeed（ラピード）」を開設し、前日作った4本のショート動画をPinterestとYouTubeへ同時展開。さらに午後のストックイラスト制作では、...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -55,10 +55,10 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
-      <title>[AI] 既存大規模コード（SVN/C++）でAIに「壊さない修正パッチ」を作らせるSKILL設計と品質ゲート</title>
-      <link>https://zenn.dev/bean_circle_eng/articles/76c4b32131c6cd</link>
-      <guid>5cd11567177c1b43</guid>
-      <description>Claude Code や GitHub Copilot のカスタム SKILL（エージェントへの手順書・ルール定義）を活用する記事は増えています。しかし、その大半は 「新規開発（グリーンフィールド）× TypeScript/Python × GitHub」 を前提としたものです。 一方で、多くの製品開発やエンタープライズ保守の現場は、まったく異なる制約の中にあります。 バージョン管理は SVN、課題管理は Redmine / Jira、パッチ添付ベースでレビューが回る 言語は C / C++（Visual Studio） などの既存大規模コードベースで、フルビルドに数十分かかる ファイ...
+      <title>[AI] なぜ「性能・機能・構造」の3つに分けて開発するのか：お客様の声をすばやく設計に活かす仕様書の考え方【前編】</title>
+      <link>https://zenn.dev/studio_ninka/articles/611a8d3608a9f6</link>
+      <guid>ad18ceea5627be59</guid>
+      <description>京都の STUDIO NINKA で、三代目の自家製ガス焙煎機をつくっています。第 1 話では、V 字モデルと DevOps を組み合わせた開発の全体像を書きました。 第 2 話は、その土台にしている 仕様書と課題管理 の話です。前編と後編に分けて書きます。 前編（この記事）：なぜ仕様書を「性能・機能・構造」の 3 つに分けたのか 後編：計算と事実を混ぜない工夫と、課題一覧の回し方 メーカーで身につけてきた開発の進め方が、若い世代の方や、これから商品開発に携わる方の役に少しでも立てばと思っています。 ※本連載は STUDIO NINKA の開発記録です。ガス火・高温を扱う機器であり、DI...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
