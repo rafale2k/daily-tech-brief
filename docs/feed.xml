@@ -2,9 +2,9 @@
 <rss version="2.0">
   <channel>
     <title>Daily Tech Brief（AI / IT / セキュリティ日刊）</title>
-    <description>2027-01-02 のAI・IT・セキュリティ動向（全25件）</description>
+    <description>2027-01-02 のAI・IT・セキュリティ動向（全27件）</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 01 Jan 2027 17:37:34 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:41:07 +0000</lastBuildDate>
     <item>
       <title>[AI] iPhoneで文字を打ちたくなくて、日本語キーボードを自作した</title>
       <link>https://zenn.dev/libart/articles/6053c5908edb69</link>
@@ -16,14 +16,14 @@
       <title>[AI] 図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック</title>
       <link>https://www.itmedia.co.jp/business/articles/2701/01/news005.html</link>
       <guid>2d5e41c8863fc738</guid>
-      <description>AI時代に叫ばれる「AI変革」は、DXとどう違うのでしょうか。情シスに頼らないAI推進体制をどう作ればよいのでしょうか。「AX」のギモンを解説します。
+      <description>���̋L���́w �C���X�g�}���� ���̈���őS���킩��AI�Z�p�̊�{ �x�i��c�Y�o���ASB�N���G�C�e�B�u�j�Ɍf�ڂ��ꂽ���e�ɁAITmedia �r�W�l�X�I�����C���ɂ��ҏW�������ē]�ڂ������̂ł��i���f�]�ڋ֎~�j�B �@�������̐�����r�W�l�X��傫���ς�����uAI�Z�p�v�̊�b�m����̌n�I�ɉ�����Ă��܂��B��K�͌��ꃂ�f���iLLM�j��uChatGPT�v�Ȃǂ̑Θb�^AI�̎d�g�݁A��Ɠ����̃|�C���g�A��v�T�[�r�X�…
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
       <title>[AI] Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data</title>
       <link>https://huggingface.co/blog/agentic-resource-discovery</link>
       <guid>bd9980bea6647d2d</guid>
-      <description>詳細は元記事リンクを参照してください。
+      <description>TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF ra…
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -69,6 +69,13 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
+      <title>[IT・開発] I Built an Image Forensics Tool. Then It Lost a Boat</title>
+      <link>https://www.argeliuslabs.com/i-built-an-image-forensics-tool-then-it-lost-a-boat/</link>
+      <guid>873138bddc26e270</guid>
+      <description>Article URL: https://www.argeliuslabs.com/i-built-an-image-forensics-tool-then-it-lost-a-boat/ Comments URL: https://news.ycombinator.com/item?id=51149053 Points: 3 # Comments: 1
+注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
+    </item>
+    <item>
       <title>[IT・開発] 世界石投げ選手権大会での不正行為スキャンダル</title>
       <link>https://gigazine.net/news/20270101-stone-skimming-cheating-scandal/</link>
       <guid>790245e587d48a98</guid>
@@ -80,6 +87,13 @@
       <link>https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/</link>
       <guid>832e0f2060f0ee0d</guid>
       <description>Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog .
+注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
+    </item>
+    <item>
+      <title>[IT・開発] TRELLIS.3</title>
+      <link>https://microsoft.github.io/TRELLIS.3/</link>
+      <guid>676a053be9394371</guid>
+      <description>Article URL: https://microsoft.github.io/TRELLIS.3/ Comments URL: https://news.ycombinator.com/item?id=51148915 Points: 32 # Comments: 9
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
@@ -97,6 +111,13 @@
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
+      <title>[IT・開発] A list of disposable email domains</title>
+      <link>https://github.com/disposable-email-domains/disposable-email-domains</link>
+      <guid>34c8ad7d0b2581c1</guid>
+      <description>Article URL: https://github.com/disposable-email-domains/disposable-email-domains Comments URL: https://news.ycombinator.com/item?id=51148908 Points: 8 # Comments: 4
+注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
+    </item>
+    <item>
       <title>[IT・開発] 無料でAIエージェントの利用先を定額プラン・割安API・無料枠の3段階で自動切り替えしトークン消費も抑えて作業を止めずに続けられるオープンソースのAIルーター「9Router」、40以上のプロバイダーに対応しセルフホストも可能</title>
       <link>https://gigazine.net/news/20270101-9router/</link>
       <guid>3333db1dc12ce6bd</guid>
@@ -108,13 +129,6 @@
       <link>https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/</link>
       <guid>c84e675bae6bdab6</guid>
       <description>When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog .
-注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
-    </item>
-    <item>
-      <title>[IT・開発] 「Grok 5」のベータ版がリリースされる、Claude Opus 5.6やGPT-6.3 Astraと競る性能でコスパ良好</title>
-      <link>https://gigazine.net/news/20270101-grok-5-beta/</link>
-      <guid>667c666cc0e67ffa</guid>
-      <description>SpaceX Super Intelligence(SpaceXSI)がAIモデル「Grok 5」を現地時間の2026年12月31日に発表しました。OpenAIやAnthropicのフラッグシップモデルと競合する性能を備えており、記事作成時点ではベータ版として一部のユーザーに提供されています。 続きを読む...
 注目点: 一次ソースの最新トピックです（AI要約未適用）。</description>
     </item>
     <item>
