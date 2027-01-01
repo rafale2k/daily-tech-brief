@@ -1,0 +1,502 @@
+{
+  "date": "2027-01-02",
+  "timezone": "Asia/Tokyo",
+  "generated_at": "2027-01-02T02:22:18+09:00",
+  "headline": "2027-01-02 のAI・IT・セキュリティ動向（全27件）",
+  "highlights": [
+    "【AI】AI時代の理解負債 — DIKUWモデルで考える開発の引き継ぎ（Zenn AI）",
+    "【AI】図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック（ITmedia AI+）",
+    "【AI】Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data（Hugging Face Blog）"
+  ],
+  "total_articles": 27,
+  "sections": {
+    "ai": {
+      "id": "ai",
+      "label": "AI",
+      "description": "生成AI・LLM・エージェント・モデルリリース・研究開発",
+      "lead": "AIカテゴリの最新9件を収集しました。",
+      "articles": [
+        {
+          "id": "12d0a9c1e89bee37",
+          "category": "ai",
+          "source": "Zenn AI",
+          "lang": "ja",
+          "url": "https://zenn.dev/bur/articles/ai-understanding-debt-dikuw",
+          "published_at": "2027-01-01T10:47:30Z",
+          "original_title": "AI時代の理解負債 — DIKUWモデルで考える開発の引き継ぎ",
+          "title_ja": "AI時代の理解負債 — DIKUWモデルで考える開発の引き継ぎ",
+          "summary_ja": "AIによってコードを書く速度は上がった。しかし、新しい開発メンバーやAIエージェントがプロジェクトの設計意図を理解する速度も、同じように上がっているだろうか。 仕様駆動開発（Spec-Driven Development）を前提としたプロジェクトでは、少なくとも次の3セットを整備したい。 これらによって、何を作り、どう開発を進めるかを共有できる。しかし、それだけでプロジェクトの文脈を十分に引き継げるとは限らない。 ラッセル・アコフは1989年の論文 From Data to Wisdom で、データ・情報・知識・理解・知恵を区別している。これをソフトウェア開発に当てはめて整理すると、次の...",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "Zenn AI"
+          ]
+        },
+        {
+          "id": "2d5e41c8863fc738",
+          "category": "ai",
+          "source": "ITmedia AI+",
+          "lang": "ja",
+          "url": "https://www.itmedia.co.jp/business/articles/2701/01/news005.html",
+          "published_at": "2026-12-31T23:00:00Z",
+          "original_title": "図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック",
+          "title_ja": "図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック",
+          "summary_ja": "AI時代に叫ばれる「AI変革」は、DXとどう違うのでしょうか。情シスに頼らないAI推進体制をどう作ればよいのでしょうか。「AX」のギモンを解説します。",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "ITmedia AI+"
+          ]
+        },
+        {
+          "id": "bd9980bea6647d2d",
+          "category": "ai",
+          "source": "Hugging Face Blog",
+          "lang": "en",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "published_at": "2026-12-30T00:00:00Z",
+          "original_title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+          "title_ja": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+          "summary_ja": "詳細は元記事リンクを参照してください。",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "Hugging Face Blog"
+          ]
+        },
+        {
+          "id": "cfa353ab78cfbcc4",
+          "category": "ai",
+          "source": "Google AI Blog",
+          "lang": "en",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+          "published_at": "2026-12-29T15:00:00Z",
+          "original_title": "60 of our biggest announcements in 2026",
+          "title_ja": "60 of our biggest announcements in 2026",
+          "summary_ja": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "Google AI Blog"
+          ]
+        },
+        {
+          "id": "3ae561323397ae60",
+          "category": "ai",
+          "source": "Zenn AI",
+          "lang": "ja",
+          "url": "https://zenn.dev/chouakira/articles/debagu-game-found-its-core",
+          "published_at": "2027-01-01T10:34:24Z",
+          "original_title": "「システム設計を学ぶゲーム」を作り始めたら、1週間で夜の街を歩くゲームになった",
+          "title_ja": "「システム設計を学ぶゲーム」を作り始めたら、1週間で夜の街を歩くゲームになった",
+          "summary_ja": "連載「AIと作るブラウザゲーム『出刃宮』制作記」の1本目です。コードの解説はせず、何を考えて決めたかを書きます。 2026年12月20日、私はシステム設計を学ぶためのブラウザゲームを作り始めました。「一度しか買っていないのに、なぜ二重に引き落とされたのか」といった問題を、カードを出しながら解いていくゲームです。 6日後に作っていたのは、夜の城下町を歩き、出会った相手と太鼓を叩いたり、刀を交えたりするゲームでした。学ぶ要素は消えていませんが、主役ではなくなっています。 作っているのは『出刃宮（デバグウ）』という作品です。仕事を失ったエンジニアのアキラが、終わったサービスや直されなくなった機...",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "Zenn AI"
+          ]
+        },
+        {
+          "id": "63ebe28eccf82c74",
+          "category": "ai",
+          "source": "ITmedia AI+",
+          "lang": "ja",
+          "url": "https://www.itmedia.co.jp/news/article/2612/31/2000004461/",
+          "published_at": "2026-12-31T03:00:00Z",
+          "original_title": "ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？ 8日間の実験で検証した研究",
+          "title_ja": "ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？ 8日間の実験で検証した研究",
+          "summary_ja": "米ジョージア工科大学やミシガン大学などに所属する研究者らが発表した論文「Learning by Chatting? Investigating the Impact of Generative AI on Information Seeking and Learning」は、AIチャットbotと検索エンジンではどちらが学習効果が高いかを検証した研究報告だ。",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "ITmedia AI+"
+          ]
+        },
+        {
+          "id": "e69ef195ac7c9208",
+          "category": "ai",
+          "source": "Google AI Blog",
+          "lang": "en",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+          "published_at": "2026-12-29T15:00:00Z",
+          "original_title": "The latest AI news we announced in December 2026",
+          "title_ja": "The latest AI news we announced in December 2026",
+          "summary_ja": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "Google AI Blog"
+          ]
+        },
+        {
+          "id": "63af0a50d503a879",
+          "category": "ai",
+          "source": "Zenn AI",
+          "lang": "ja",
+          "url": "https://zenn.dev/masayan1126/articles/claude-code-design-codex-review",
+          "published_at": "2027-01-01T10:05:24Z",
+          "original_title": "Claude Codeで設計してCodexに疑わせる 4回レビューさせて分かった癖",
+          "title_ja": "Claude Codeで設計してCodexに疑わせる 4回レビューさせて分かった癖",
+          "summary_ja": "Claude Codeで設計と実装をして、レビューはCodexに投げる。ワイは今、この分担がいちばんしっくりきてる。 理由は単純で、作った本人に採点させると甘くなるからや。AIも同じで、自分が選んだ方針に引きずられる。せやから、別の会社の、経緯を知らんAIに疑ってもらう。 OpenAIが公式のプラグインを出してるので、Claude Codeの画面から出ずにこれができる。この記事では、使い方に加えて、わざと問題を仕込んだコードを、ワイが4回レビューさせた結果を紹介するで。先に言うとくと、4回やっても見つからん問題があった。 コマンドと仕様は、2026年12月24日に公式リポジトリのREAD...",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "Zenn AI"
+          ]
+        },
+        {
+          "id": "ed30332d3f138cc4",
+          "category": "ai",
+          "source": "ITmedia AI+",
+          "lang": "ja",
+          "url": "https://www.itmedia.co.jp/news/article/2612/31/2000004474/",
+          "published_at": "2026-12-31T01:00:00Z",
+          "original_title": "PC作業でAIを開いて打ち込む手間、ボタンと声で減らせるか Gensparkの新デバイスを試す",
+          "title_ja": "PC作業でAIを開いて打ち込む手間、ボタンと声で減らせるか Gensparkの新デバイスを試す",
+          "summary_ja": "スマホなら口元に寄せるだけの音声入力も、PCではそうもいかない。そこで欲しくなるのが、5つのボタンとマイクを備えた「SecondBrain VoicePad」だ。声でAIに仕事を頼み、選んだ英文をその場で訳し、会議も議事録にする。便利な機能が多すぎて、今度はボタンが足りない。発売前のサンプルを、背後で動く「Genspark」のサービスごと試した。",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "AI",
+            "ITmedia AI+"
+          ]
+        }
+      ]
+    },
+    "it": {
+      "id": "it",
+      "label": "IT・開発",
+      "description": "クラウド・インフラ・開発ツール・Web・プラットフォーム動向",
+      "lead": "IT・開発カテゴリの最新9件を収集しました。",
+      "articles": [
+        {
+          "id": "f00ba20a2ef7f216",
+          "category": "it",
+          "source": "Hacker News",
+          "lang": "en",
+          "url": "https://www.workatastartup.com/jobs/130666",
+          "published_at": "2027-01-01T17:00:54Z",
+          "original_title": "Statular (YC S23) Is Hiring a Founding Legal Engineer",
+          "title_ja": "Statular (YC S23) Is Hiring a Founding Legal Engineer",
+          "summary_ja": "Article URL: https://www.workatastartup.com/jobs/130666 Comments URL: https://news.ycombinator.com/item?id=51148842 Points: 0 # Comments: 0",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "Hacker News"
+          ]
+        },
+        {
+          "id": "790245e587d48a98",
+          "category": "it",
+          "source": "GIGAZINE",
+          "lang": "ja",
+          "url": "https://gigazine.net/news/20270101-stone-skimming-cheating-scandal/",
+          "published_at": "2027-01-01T13:00:00Z",
+          "original_title": "世界石投げ選手権大会での不正行為スキャンダル",
+          "title_ja": "世界石投げ選手権大会での不正行為スキャンダル",
+          "summary_ja": "スコットランド西部のイースデール島で開催される世界ストーンスキミング選手権はユニークな競技として知られていますが、近年発生した不正疑惑でも注目を集めています。 続きを読む...",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "GIGAZINE"
+          ]
+        },
+        {
+          "id": "832e0f2060f0ee0d",
+          "category": "it",
+          "source": "GitHub Blog",
+          "lang": "en",
+          "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+          "published_at": "2026-12-30T16:00:00Z",
+          "original_title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+          "title_ja": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+          "summary_ja": "Revisit the stories GitHub Blog readers turned to for building with agents and automating the busywork. The post Coding agents, automation, and Git under the hood: Top blog posts of 2026 appeared first on The GitHub Blog .",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "GitHub Blog"
+          ]
+        },
+        {
+          "id": "8a7dfd7dd9aaed3a",
+          "category": "it",
+          "source": "Hacker News",
+          "lang": "en",
+          "url": "https://shellzine.net/chongqing-on-cyberpunk-35mm/",
+          "published_at": "2027-01-01T16:32:13Z",
+          "original_title": "Chongqing on Cyberpunk 35mm",
+          "title_ja": "Chongqing on Cyberpunk 35mm",
+          "summary_ja": "Article URL: https://shellzine.net/chongqing-on-cyberpunk-35mm/ Comments URL: https://news.ycombinator.com/item?id=51148479 Points: 33 # Comments: 6",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "Hacker News"
+          ]
+        },
+        {
+          "id": "00795d02cd0dfcd5",
+          "category": "it",
+          "source": "GIGAZINE",
+          "lang": "ja",
+          "url": "https://gigazine.net/news/20270101-7-weirdest-things-coffee-does-body/",
+          "published_at": "2027-01-01T12:00:00Z",
+          "original_title": "「便通が良くなる」「コレステロール値や鉄分レベルを変化させる」などコーヒーが体に及ぼす意外な影響7選",
+          "title_ja": "「便通が良くなる」「コレステロール値や鉄分レベルを変化させる」などコーヒーが体に及ぼす意外な影響7選",
+          "summary_ja": "コーヒーには覚醒作用があるカフェインが含まれているため、飲むと目が覚めて集中力が高まることが知られています。ところが、コーヒーが体に及ぼす影響は覚醒作用だけではないとのことで、オーストラリアカトリック大学の栄養・食品科学科上級講師であるエマ・ベケット氏がコーヒーが体に及ぼす意外な影響を7つ紹介しています。 続きを読む...",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "GIGAZINE"
+          ]
+        },
+        {
+          "id": "376c6c9453f30ec9",
+          "category": "it",
+          "source": "GitHub Blog",
+          "lang": "en",
+          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+          "published_at": "2026-12-29T16:00:00Z",
+          "original_title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "title_ja": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "summary_ja": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared first on The GitHub Blog .",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "GitHub Blog"
+          ]
+        },
+        {
+          "id": "9f820c21494a961e",
+          "category": "it",
+          "source": "Hacker News",
+          "lang": "en",
+          "url": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/",
+          "published_at": "2027-01-01T16:24:32Z",
+          "original_title": "Crusader Kings III and AI Use",
+          "title_ja": "Crusader Kings III and AI Use",
+          "summary_ja": "Article URL: https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/ Comments URL: https://news.ycombinator.com/item?id=51148392 Points: 24 # Comments: 2",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "Hacker News"
+          ]
+        },
+        {
+          "id": "3333db1dc12ce6bd",
+          "category": "it",
+          "source": "GIGAZINE",
+          "lang": "ja",
+          "url": "https://gigazine.net/news/20270101-9router/",
+          "published_at": "2027-01-01T09:00:00Z",
+          "original_title": "無料でAIエージェントの利用先を定額プラン・割安API・無料枠の3段階で自動切り替えしトークン消費も抑えて作業を止めずに続けられるオープンソースのAIルーター「9Router」、40以上のプロバイダーに対応しセルフホストも可能",
+          "title_ja": "無料でAIエージェントの利用先を定額プラン・割安API・無料枠の3段階で自動切り替えしトークン消費も抑えて作業を止めずに続けられるオープンソースのAIルーター「9Router」、40以上のプロバイダーに対応しセルフホストも可能",
+          "summary_ja": "Claude CodeやCodexなどのAIコーディングエージェントで開発を進めていると利用上限に達して作業が止まったりAPI利用料がかさんだりすることがあります。そこで既存の定額プラン・割安API・無料枠の3段階を自動で切り替え、AIとのやり取りで消費する処理単位のトークンも公称で20％から65％抑えられる、MITライセンスの無料オープンソースAIルーターが「9Router」です。 続きを読む...",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "GIGAZINE"
+          ]
+        },
+        {
+          "id": "c84e675bae6bdab6",
+          "category": "it",
+          "source": "GitHub Blog",
+          "lang": "en",
+          "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+          "published_at": "2026-12-28T16:00:00Z",
+          "original_title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+          "title_ja": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+          "summary_ja": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog .",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "IT",
+            "GitHub Blog"
+          ]
+        }
+      ]
+    },
+    "security": {
+      "id": "security",
+      "label": "セキュリティ",
+      "description": "脆弱性情報・注意喚起・インシデント・防御技術",
+      "lead": "セキュリティカテゴリの最新9件を収集しました。",
+      "articles": [
+        {
+          "id": "c19813e491e1338a",
+          "category": "security",
+          "source": "BleepingComputer",
+          "lang": "en",
+          "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+          "published_at": "2027-01-01T13:31:39Z",
+          "original_title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+          "title_ja": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+          "summary_ja": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack online accounts. [...]",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "BleepingComputer"
+          ]
+        },
+        {
+          "id": "f70d61ed017db5a8",
+          "category": "security",
+          "source": "The Hacker News",
+          "lang": "en",
+          "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+          "published_at": "2027-01-01T11:30:00Z",
+          "original_title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+          "title_ja": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+          "summary_ja": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "The Hacker News"
+          ]
+        },
+        {
+          "id": "a6403cf264777842",
+          "category": "security",
+          "source": "Krebs on Security",
+          "lang": "en",
+          "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
+          "published_at": "2026-12-29T23:17:21Z",
+          "original_title": "Happy 17th Birthday to KrebsOnSecurity.com",
+          "title_ja": "Happy 17th Birthday to KrebsOnSecurity.com",
+          "summary_ja": "KrebsOnSecurity celebrates its 17th anniversary today! Congratulations on making it through a rather tumultuous year that ceaselessly tested us on nearly everything we've learned about security. Despite featuring far fewer stories than ever before, somehow this blog attracted a record number of eyeballs in 2026. So thank you for your readership -- long-timers, newcomers and drive-by critics alike.",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "Krebs on Security"
+          ]
+        },
+        {
+          "id": "6ee9cae2f27ef401",
+          "category": "security",
+          "source": "BleepingComputer",
+          "lang": "en",
+          "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+          "published_at": "2026-12-31T20:56:54Z",
+          "original_title": "Virginia declares state of emergency over escalating AI cyberattacks",
+          "title_ja": "Virginia declares state of emergency over escalating AI cyberattacks",
+          "summary_ja": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "BleepingComputer"
+          ]
+        },
+        {
+          "id": "11c38d95ae146e62",
+          "category": "security",
+          "source": "The Hacker News",
+          "lang": "en",
+          "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+          "published_at": "2027-01-01T11:20:28Z",
+          "original_title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+          "title_ja": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+          "summary_ja": "ProjectDiscovery, which is known for its Nuclei open-source vulnerability scanner, acknowledged it had its own \"Hugging Face moment\" after artificial intelligence (AI) agents associated with its Neo autonomous AI security platform targeted its own infrastructure to push malicious code into nuclei-templates. The cybersecurity company blamed the incident on an internal red team exercise and",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "The Hacker News"
+          ]
+        },
+        {
+          "id": "543b938e5a4318a0",
+          "category": "security",
+          "source": "BleepingComputer",
+          "lang": "en",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+          "published_at": "2026-12-31T16:14:11Z",
+          "original_title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+          "title_ja": "Anthropic confirms failed cyberattacks amid Google AI breach",
+          "summary_ja": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "BleepingComputer"
+          ]
+        },
+        {
+          "id": "2af8dee2903e13a3",
+          "category": "security",
+          "source": "The Hacker News",
+          "lang": "en",
+          "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+          "published_at": "2027-01-01T10:32:44Z",
+          "original_title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+          "title_ja": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+          "summary_ja": "Anthropic has confirmed that it \"unintentionally\" transmitted chat, project, and artifact titles to fraud prevention platform Sift for over two years, days after it removed a fingerprinting module from its Claude Desktop app. \"We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud,\" the artificial",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "The Hacker News"
+          ]
+        },
+        {
+          "id": "12909d20e172f344",
+          "category": "security",
+          "source": "BleepingComputer",
+          "lang": "en",
+          "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+          "published_at": "2026-12-31T15:49:47Z",
+          "original_title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+          "title_ja": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+          "summary_ja": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "BleepingComputer"
+          ]
+        },
+        {
+          "id": "98d3e29258be9eec",
+          "category": "security",
+          "source": "The Hacker News",
+          "lang": "en",
+          "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+          "published_at": "2027-01-01T07:02:29Z",
+          "original_title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+          "title_ja": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+          "summary_ja": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory.",
+          "why_it_matters": "一次ソースの最新トピックです（AI要約未適用）。",
+          "importance": "normal",
+          "tags": [
+            "SECURITY",
+            "The Hacker News"
+          ]
+        }
+      ]
+    }
+  },
+  "diagnostics": {
+    "feed_warnings": [],
+    "ai_enabled": false,
+    "notes": []
+  }
+}

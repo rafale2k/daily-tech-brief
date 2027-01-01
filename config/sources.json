@@ -1,0 +1,130 @@
+{
+  "timezone": "Asia/Tokyo",
+  "max_items_per_category": 9,
+  "lookback_hours": 168,
+  "archive_retention_days": 90,
+  "categories": [
+    {
+      "id": "ai",
+      "label": "AI",
+      "description": "生成AI・LLM・エージェント・モデルリリース・研究開発"
+    },
+    {
+      "id": "it",
+      "label": "IT・開発",
+      "description": "クラウド・インフラ・開発ツール・Web・プラットフォーム動向"
+    },
+    {
+      "id": "security",
+      "label": "セキュリティ",
+      "description": "脆弱性情報・注意喚起・インシデント・防御技術"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "category": "ai",
+      "lang": "en",
+      "max_items": 4
+    },
+    {
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/rss/",
+      "category": "ai",
+      "lang": "en",
+      "max_items": 4
+    },
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "category": "ai",
+      "lang": "en",
+      "max_items": 4
+    },
+    {
+      "name": "ITmedia AI+",
+      "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml",
+      "category": "ai",
+      "lang": "ja",
+      "max_items": 4
+    },
+    {
+      "name": "Zenn AI",
+      "url": "https://zenn.dev/topics/ai/feed",
+      "category": "ai",
+      "lang": "ja",
+      "max_items": 4
+    },
+    {
+      "name": "Publickey",
+      "url": "https://www.publickey1.jp/atom.xml",
+      "category": "it",
+      "lang": "ja",
+      "max_items": 4
+    },
+    {
+      "name": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/rss/",
+      "category": "it",
+      "lang": "en",
+      "max_items": 4
+    },
+    {
+      "name": "GitHub Blog",
+      "url": "https://github.blog/feed/",
+      "category": "it",
+      "lang": "en",
+      "max_items": 4
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://hnrss.org/frontpage?count=12",
+      "category": "it",
+      "lang": "en",
+      "max_items": 5
+    },
+    {
+      "name": "GIGAZINE",
+      "url": "https://gigazine.net/news/rss_2.0/",
+      "category": "it",
+      "lang": "ja",
+      "max_items": 4
+    },
+    {
+      "name": "JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/rss/jpcert.rdf",
+      "category": "security",
+      "lang": "ja",
+      "max_items": 5
+    },
+    {
+      "name": "IPA セキュリティ情報",
+      "url": "https://www.ipa.go.jp/security/rss/alert.rdf",
+      "category": "security",
+      "lang": "ja",
+      "max_items": 5
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "category": "security",
+      "lang": "en",
+      "max_items": 4
+    },
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "category": "security",
+      "lang": "en",
+      "max_items": 4
+    },
+    {
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/feed/",
+      "category": "security",
+      "lang": "en",
+      "max_items": 3
+    }
+  ]
+}

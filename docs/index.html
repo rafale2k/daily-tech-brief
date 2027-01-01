@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    >
+    <meta name="referrer" content="no-referrer">
+    <title>Daily Tech Brief — AI・IT・セキュリティ日刊</title>
+    <meta
+      name="description"
+      content="AI・IT・セキュリティの最新ニュースを毎日1回巡回し、日本語でまとめて読める個人向け日刊ブリーフ。"
+    >
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Brief RSS" href="./feed.xml">
+    <link rel="stylesheet" href="./assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <div class="masthead-top">
+          <p class="edition-meta" id="edition-meta" aria-live="polite">読み込み中…</p>
+          <div class="masthead-actions">
+            <a class="icon-link" href="./feed.xml">RSS</a>
+            <button
+              type="button"
+              id="theme-toggle"
+              class="btn-ghost"
+              aria-pressed="false"
+              aria-label="配色テーマを切り替え"
+            >
+              ダーク
+            </button>
+          </div>
+        </div>
+        <div class="masthead-title-row">
+          <div>
+            <h1 class="site-title">Daily Tech Brief</h1>
+            <p class="site-subtitle">AI・IT・セキュリティ 日刊日本語ダイジェスト</p>
+          </div>
+          <div class="edition-controls">
+            <label class="control-label" for="date-select">日付</label>
+            <select id="date-select" class="select-input" aria-label="表示する日付を選択"></select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toolbar" aria-label="カテゴリと検索">
+      <div class="container toolbar-inner">
+        <div class="tabs" role="tablist" aria-label="ニュースカテゴリ" id="category-tabs">
+          <button type="button" role="tab" id="tab-all" aria-selected="true" data-category="all" class="tab-btn">
+            すべて <span class="tab-count" id="count-all">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-ai" aria-selected="false" tabindex="-1" data-category="ai" class="tab-btn">
+            AI <span class="tab-count" id="count-ai">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-it" aria-selected="false" tabindex="-1" data-category="it" class="tab-btn">
+            IT・開発 <span class="tab-count" id="count-it">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-security" aria-selected="false" tabindex="-1" data-category="security" class="tab-btn">
+            セキュリティ <span class="tab-count" id="count-security">0</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <label class="sr-only" for="search-input">記事を検索</label>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="キーワード・ソース・タグで絞り込み…"
+            autocomplete="off"
+          >
+          <label class="unread-toggle">
+            <input type="checkbox" id="unread-only">
+            <span>未読のみ</span>
+          </label>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="container main-layout" tabindex="-1">
+      <section class="briefing-card" id="briefing-section" aria-labelledby="briefing-heading">
+        <div class="briefing-eyebrow">本日のハイライト</div>
+        <h2 class="briefing-headline" id="briefing-heading">ニュースを読み込んでいます…</h2>
+        <ul class="briefing-list" id="briefing-highlights"></ul>
+      </section>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div id="articles-root" class="sections-stack" role="tabpanel" aria-labelledby="tab-all">
+        <div class="skeleton-stack" aria-busy="true" aria-label="記事を読み込み中">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>GitHub Actions + Gemini API 無料枠で毎日1回自動生成。記事リンクは外部サイトへ遷移します。</p>
+        <p id="footer-stats"></p>
+      </div>
+    </footer>
+
+    <script src="./assets/app.js" defer></script>
+  </body>
+</html>
